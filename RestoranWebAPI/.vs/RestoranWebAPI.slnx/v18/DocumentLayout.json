@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Casper\\OneDrive\\Masa\u00FCst\u00FC\\veritaban\u0131\\FERSHA RESTORAN\\RestoranWebAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FA37AB08-8776-2845-1AAA-69DDFCC9912A}|RestoranWebAPI\\RestoranWebAPI.csproj|c:\\users\\casper\\onedrive\\masa\u00FCst\u00FC\\veritaban\u0131\\fersha restoran\\restoranwebapi\\restoranwebapi\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FA37AB08-8776-2845-1AAA-69DDFCC9912A}|RestoranWebAPI\\RestoranWebAPI.csproj|solutionrelative:restoranwebapi\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FA37AB08-8776-2845-1AAA-69DDFCC9912A}|RestoranWebAPI\\RestoranWebAPI.csproj|c:\\users\\casper\\onedrive\\masa\u00FCst\u00FC\\veritaban\u0131\\fersha restoran\\restoranwebapi\\restoranwebapi\\wwwroot\\menu.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FA37AB08-8776-2845-1AAA-69DDFCC9912A}|RestoranWebAPI\\RestoranWebAPI.csproj|solutionrelative:restoranwebapi\\wwwroot\\menu.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\Casper\\OneDrive\\Masa\u00FCst\u00FC\\veritaban\u0131\\FERSHA RESTORAN\\RestoranWebAPI\\RestoranWebAPI\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "RestoranWebAPI\\wwwroot\\index.html",
+              "ToolTip": "C:\\Users\\Casper\\OneDrive\\Masa\u00FCst\u00FC\\veritaban\u0131\\FERSHA RESTORAN\\RestoranWebAPI\\RestoranWebAPI\\wwwroot\\index.html",
+              "RelativeToolTip": "RestoranWebAPI\\wwwroot\\index.html",
+              "ViewState": "AgIAAN8BAAAAAAAAAAArwPIBAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-19T11:33:30.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "menu.html",
+              "DocumentMoniker": "C:\\Users\\Casper\\OneDrive\\Masa\u00FCst\u00FC\\veritaban\u0131\\FERSHA RESTORAN\\RestoranWebAPI\\RestoranWebAPI\\wwwroot\\menu.html",
+              "RelativeDocumentMoniker": "RestoranWebAPI\\wwwroot\\menu.html",
+              "ToolTip": "C:\\Users\\Casper\\OneDrive\\Masa\u00FCst\u00FC\\veritaban\u0131\\FERSHA RESTORAN\\RestoranWebAPI\\RestoranWebAPI\\wwwroot\\menu.html",
+              "RelativeToolTip": "RestoranWebAPI\\wwwroot\\menu.html",
+              "ViewState": "AgIAAFMBAAAAAAAAAAAAAC8BAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-12-17T13:06:30.01Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

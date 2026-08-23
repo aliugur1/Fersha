@@ -1,0 +1,95 @@
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmAnaSayfa.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmGiris.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmKasa.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMasalar.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMenu.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRaporlar.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmSiparis.resources
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.GenerateResource.cache
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfoInputs.cache
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfo.cs
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.CoreCompileInputs.cache
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.exe
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.deps.json
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.runtimeconfig.json
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.AssemblyReference.cache
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOt.E41A978E.Up2Date
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\refint\FershaOtomasyon.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.genruntimeconfig.cache
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\ref\FershaOtomasyon.dll
+C:\Users\Casper\source\repos\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRezervasyonlar.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.exe
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.deps.json
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.runtimeconfig.json
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.AssemblyReference.cache
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmAnaSayfa.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmGiris.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmKasa.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMasalar.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMenu.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRaporlar.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRezervasyonlar.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmSiparis.resources
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.GenerateResource.cache
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfoInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfo.cs
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.CoreCompileInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOt.E41A978E.Up2Date
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\refint\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.genruntimeconfig.cache
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\ref\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\ReaLTaiizor.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.exe
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.deps.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.runtimeconfig.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\ReaLTaiizor.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-arm64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win-x86\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.AssemblyReference.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmAnaSayfa.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmGiris.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmKasa.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMasalar.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmMenu.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRaporlar.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmRezervasyonlar.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.Forms.FrmSiparis.resources
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.GenerateResource.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfoInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.AssemblyInfo.cs
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.csproj.CoreCompileInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOt.E41A978E.Up2Date
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\refint\FershaOtomasyon.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.pdb
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\FershaOtomasyon.genruntimeconfig.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\FershaOtomasyon\FershaOtomasyon\obj\Debug\net8.0-windows\ref\FershaOtomasyon.dll

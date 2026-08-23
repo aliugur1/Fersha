@@ -1,0 +1,86 @@
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.csproj.AssemblyReference.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.AssemblyInfoInputs.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.AssemblyInfo.cs
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.csproj.CoreCompileInputs.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\appsettings.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.staticwebassets.runtime.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.staticwebassets.endpoints.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.exe
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.deps.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.runtimeconfig.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.pdb
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\scopedcss\bundle\RestoranWebAPI.styles.css
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\Restoran.CF3FB433.Up2Date
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\refint\RestoranWebAPI.dll
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.pdb
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.genruntimeconfig.cache
+C:\Users\Casper\source\repos\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\ref\RestoranWebAPI.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\appsettings.Development.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\appsettings.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.staticwebassets.endpoints.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.staticwebassets.runtime.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.exe
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.deps.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.runtimeconfig.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\RestoranWebAPI.pdb
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Microsoft.OpenApi.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-arm64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-x64\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win-x86\native\sni.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\unix\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Data.SqlClient.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.csproj.AssemblyReference.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.AssemblyInfoInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.AssemblyInfo.cs
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.csproj.CoreCompileInputs.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjimswa.dswa.cache.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\scopedcss\bundle\RestoranWebAPI.styles.css
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.json.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.development.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\swae.build.ex.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\Restoran.CF3FB433.Up2Date
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\refint\RestoranWebAPI.dll
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.pdb
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\RestoranWebAPI.genruntimeconfig.cache
+C:\Users\Casper\OneDrive\Masaüstü\veritabanı\FERSHA RESTORAN\RestoranWebAPI\RestoranWebAPI\obj\Debug\net8.0\ref\RestoranWebAPI.dll

@@ -1,0 +1,600 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fersha Restoran - Online Rezervasyon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0,0,0,0.8) !important;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .hero-section {
+            padding: 60px 0;
+            text-align: center;
+            color: white;
+        }
+
+            .hero-section h1 {
+                font-size: 3rem;
+                font-weight: bold;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            margin-bottom: 50px;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--primary-color), #34495e);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+            .card-header-custom h3 {
+                margin: 0;
+                font-weight: bold;
+            }
+
+        .card-body {
+            padding: 40px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+            .form-control:focus, .form-select:focus {
+                border-color: var(--secondary-color);
+                box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+            }
+
+        .btn-rezervasyon {
+            background: linear-gradient(135deg, var(--secondary-color), #c0392b);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+        }
+
+            .btn-rezervasyon:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+                color: white;
+            }
+
+        .btn-sorgula {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border: none;
+            border-radius: 10px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+        }
+
+            .btn-sorgula:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+                color: white;
+            }
+
+        .masa-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+            .masa-card:hover {
+                border-color: var(--secondary-color);
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+
+            .masa-card.selected {
+                border-color: var(--secondary-color);
+                background: rgba(231, 76, 60, 0.1);
+            }
+
+            .masa-card i {
+                font-size: 2rem;
+                color: var(--primary-color);
+            }
+
+        .nav-tabs .nav-link {
+            border-radius: 10px 10px 0 0;
+            font-weight: 600;
+        }
+
+            .nav-tabs .nav-link.active {
+                background: var(--primary-color);
+                color: white;
+                border-color: var(--primary-color);
+            }
+
+        .rezervasyon-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+            .rezervasyon-item.onayli {
+                border-left-color: #27ae60;
+            }
+
+            .rezervasyon-item.bekliyor {
+                border-left-color: var(--accent-color);
+            }
+
+            .rezervasyon-item.iptal {
+                border-left-color: #e74c3c;
+                opacity: 0.6;
+            }
+
+        .badge-durum {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .badge-onayli {
+            background: #27ae60;
+            color: white;
+        }
+
+        .badge-bekliyor {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .badge-iptal {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .success-animation {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .menu-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+            .menu-btn:hover {
+                transform: scale(1.1) rotate(360deg);
+                background: #f39c12;
+                box-shadow: 0 8px 30px rgba(243, 156, 18, 0.5);
+            }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-utensils me-2"></i>Fersha Restoran
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="menu.html"><i class="fas fa-utensils me-1"></i> Menü</a>
+                <a class="nav-link" href="#rezervasyon"><i class="fas fa-calendar-plus me-1"></i> Rezervasyon</a>
+                <a class="nav-link" href="#sorgula"><i class="fas fa-search me-1"></i> Sorgula</a>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1><i class="fas fa-utensils me-3"></i>Fersha Restoran</h1>
+            <p class="lead">Lezzetin ve kalitenin buluştuğu adres</p>
+        </div>
+    </section>
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-card">
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" id="mainTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="rezervasyon-tab" data-bs-toggle="tab" data-bs-target="#rezervasyon" type="button">
+                        <i class="fas fa-calendar-plus me-2"></i>Rezervasyon Yap
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="sorgula-tab" data-bs-toggle="tab" data-bs-target="#sorgula" type="button">
+                        <i class="fas fa-search me-2"></i>Rezervasyon Sorgula
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <!-- Rezervasyon Formu -->
+                <div class="tab-pane fade show active" id="rezervasyon" role="tabpanel">
+                    <div class="card-header-custom">
+                        <h3><i class="fas fa-calendar-check me-2"></i>Online Rezervasyon</h3>
+                        <p class="mb-0">Hemen masanızı ayırtın</p>
+                    </div>
+                    <div class="card-body">
+                        <form id="rezervasyonForm">
+                            <div class="row">
+                                <!-- Kişisel Bilgiler -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3"><i class="fas fa-user me-2"></i>Kişisel Bilgiler</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">Adınız *</label>
+                                        <input type="text" class="form-control" id="ad" required placeholder="Adınızı girin">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Soyadınız *</label>
+                                        <input type="text" class="form-control" id="soyad" required placeholder="Soyadınızı girin">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Telefon *</label>
+                                        <input type="tel" class="form-control" id="telefon" required placeholder="05XX XXX XX XX">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">E-posta</label>
+                                        <input type="email" class="form-control" id="email" placeholder="email@example.com">
+                                    </div>
+                                </div>
+                                <!-- Rezervasyon Bilgileri -->
+                                <div class="col-md-6">
+                                    <h5 class="mb-3"><i class="fas fa-calendar me-2"></i>Rezervasyon Bilgileri</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">Tarih *</label>
+                                        <input type="date" class="form-control" id="tarih" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Saat *</label>
+                                        <select class="form-select" id="saat" required>
+                                            <option value="">Saat Seçin</option>
+                                            <option value="11:00">11:00</option>
+                                            <option value="12:00">12:00</option>
+                                            <option value="13:00">13:00</option>
+                                            <option value="14:00">14:00</option>
+                                            <option value="18:00">18:00</option>
+                                            <option value="19:00">19:00</option>
+                                            <option value="20:00">20:00</option>
+                                            <option value="21:00">21:00</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Kişi Sayısı *</label>
+                                        <select class="form-select" id="kisiSayisi" required>
+                                            <option value="1">1 Kişi</option>
+                                            <option value="2" selected>2 Kişi</option>
+                                            <option value="3">3 Kişi</option>
+                                            <option value="4">4 Kişi</option>
+                                            <option value="5">5 Kişi</option>
+                                            <option value="6">6 Kişi</option>
+                                            <option value="7">7 Kişi</option>
+                                            <option value="8">8 Kişi</option>
+                                        </select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Not (Opsiyonel)</label>
+                                        <textarea class="form-control" id="not" rows="2" placeholder="Özel istekleriniz..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Masa Seçimi -->
+                            <h5 class="mb-3 mt-4"><i class="fas fa-chair me-2"></i>Masa Seçin</h5>
+                            <div class="row" id="masaListesi">
+                                <div class="col-12 text-center text-muted">
+                                    <p>Tarih seçtikten sonra müsait masalar gösterilecektir.</p>
+                                </div>
+                            </div>
+                            <input type="hidden" id="secilenMasa" value="">
+                            <!-- Submit Button -->
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-rezervasyon btn-lg">
+                                    <i class="fas fa-check-circle me-2"></i>Rezervasyon Yap
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <!-- Rezervasyon Sorgula -->
+                <div class="tab-pane fade" id="sorgula" role="tabpanel">
+                    <div class="card-header-custom" style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                        <h3><i class="fas fa-search me-2"></i>Rezervasyon Sorgula</h3>
+                        <p class="mb-0">Mevcut rezervasyonlarınızı görüntüleyin</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Telefon Numaranız</label>
+                                    <input type="tel" class="form-control" id="sorgulaTelefon" placeholder="05XX XXX XX XX">
+                                </div>
+                                <div class="text-center">
+                                    <button type="button" class="btn btn-sorgula" onclick="rezervasyonSorgula()">
+                                        <i class="fas fa-search me-2"></i>Sorgula
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sorguSonuclari" class="mt-4">
+                            <!-- Sonuçlar buraya gelecek -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">
+                <i class="fas fa-map-marker-alt me-2"></i>Konya, Türkiye |
+                <i class="fas fa-phone me-2"></i>0332 XXX XX XX |
+                <i class="fas fa-envelope me-2"></i>info@fersharestoran.com
+            </p>
+            <p class="mb-0 mt-2">© 2025 Fersha Restoran - Tüm Hakları Saklıdır</p>
+        </div>
+    </footer>
+
+    <button class="menu-btn" onclick="window.location.href='menu.html'" title="Menüyü Görüntüle">
+        🍽️
+    </button>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center p-5">
+                    <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                    <h3 class="mt-3">Rezervasyonunuz Alındı!</h3>
+                    <p class="text-muted" id="successMessage">Rezervasyonunuz onay için bekliyor.</p>
+                    <button type="button" class="btn btn-success btn-lg mt-3" data-bs-dismiss="modal">Tamam</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // API URL
+        const API_URL = 'https://localhost:7083';
+        // Sayfa yüklendiğinde
+        document.addEventListener('DOMContentLoaded', function () {
+            // Minimum tarih bugün
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tarih').setAttribute('min', today);
+            // Tarih değiştiğinde masaları yükle
+            document.getElementById('tarih').addEventListener('change', masalariYukle);
+        });
+        // Müsait masaları yükle
+        async function masalariYukle() {
+            const tarih = document.getElementById('tarih').value;
+            if (!tarih) return;
+            try {
+                const response = await fetch(`${API_URL}/api/masalar/musait/${tarih}`);
+                const masalar = await response.json();
+                const container = document.getElementById('masaListesi');
+                if (masalar.length === 0) {
+                    container.innerHTML = `
+                            <div class="col-12 text-center">
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    Bu tarihte müsait masa bulunmamaktadır.
+                                </div>
+                            </div>
+                        `;
+                    return;
+                }
+                container.innerHTML = masalar.map(masa => `
+                        <div class="col-md-3 col-sm-4 col-6 mb-3">
+                            <div class="masa-card" onclick="masaSec(${masa.id}, this)">
+                                <i class="fas fa-chair"></i>
+                                <h5 class="mt-2 mb-1">${masa.kod}</h5>
+                                <small class="text-muted">${masa.kapasite} Kişilik</small>
+                            </div>
+                        </div>
+                    `).join('');
+            } catch (error) {
+                console.error('Hata:', error);
+            }
+        }
+        // Masa seç
+        function masaSec(masaId, element) {
+            // Önceki seçimi kaldır
+            document.querySelectorAll('.masa-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Yeni seçimi işaretle
+            element.classList.add('selected');
+            document.getElementById('secilenMasa').value = masaId;
+        }
+        // Rezervasyon formu gönder
+        document.getElementById('rezervasyonForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const masaId = document.getElementById('secilenMasa').value;
+            if (!masaId) {
+                alert('Lütfen bir masa seçin!');
+                return;
+            }
+            const data = {
+                ad: document.getElementById('ad').value,
+                soyad: document.getElementById('soyad').value,
+                telefon: document.getElementById('telefon').value,
+                email: document.getElementById('email').value,
+                masaID: parseInt(masaId),
+                tarih: document.getElementById('tarih').value,
+                saat: document.getElementById('saat').value,
+                kisiSayisi: parseInt(document.getElementById('kisiSayisi').value),
+                not: document.getElementById('not').value
+            };
+            try {
+                const response = await fetch(`${API_URL}/api/rezervasyon`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                if (result.success) {
+                    document.getElementById('successMessage').textContent =
+                        `Rezervasyon numaranız: #${result.rezervasyonID}. Onay için bekleyiniz.`;
+                    const modal = new bootstrap.Modal(document.getElementById('successModal'));
+                    modal.show();
+                    // Formu temizle
+                    document.getElementById('rezervasyonForm').reset();
+                    document.getElementById('masaListesi').innerHTML = `
+                            <div class="col-12 text-center text-muted">
+                                <p>Tarih seçtikten sonra müsait masalar gösterilecektir.</p>
+                            </div>
+                        `;
+                    document.getElementById('secilenMasa').value = '';
+                } else {
+                    alert('Hata: ' + result.message);
+                }
+            } catch (error) {
+                alert('Bir hata oluştu: ' + error.message);
+            }
+        });
+        // Rezervasyon sorgula
+        async function rezervasyonSorgula() {
+            const telefon = document.getElementById('sorgulaTelefon').value;
+            if (!telefon) {
+                alert('Lütfen telefon numarası girin!');
+                return;
+            }
+            try {
+                const response = await fetch(`${API_URL}/api/rezervasyon/sorgula/${telefon}`);
+                const rezervasyonlar = await response.json();
+                const container = document.getElementById('sorguSonuclari');
+                if (rezervasyonlar.length === 0) {
+                    container.innerHTML = `
+                            <div class="alert alert-info text-center">
+                                <i class="fas fa-info-circle me-2"></i>
+                                Bu telefon numarasına ait rezervasyon bulunamadı.
+                            </div>
+                        `;
+                    return;
+                }
+                container.innerHTML = `
+                        <h5 class="mb-3"><i class="fas fa-list me-2"></i>Rezervasyonlarınız</h5>
+                        ${rezervasyonlar.map(rez => `
+                            <div class="rezervasyon-item ${rez.durum.toLowerCase()}">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <h6 class="mb-1">
+                                            <i class="fas fa-hashtag me-1"></i>${rez.id} -
+                                            <i class="fas fa-chair me-1"></i>${rez.masa}
+                                        </h6>
+                                        <p class="mb-0 text-muted">
+                                            <i class="fas fa-calendar me-1"></i>${rez.tarih} |
+                                            <i class="fas fa-users me-1"></i>${rez.kisiSayisi} Kişi
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <span class="badge badge-durum badge-${rez.durum.toLowerCase()}">${rez.durum}</span>
+                                        ${rez.durum !== 'IPTAL' ? `
+                                            <button class="btn btn-sm btn-outline-danger ms-2" onclick="rezervasyonIptal(${rez.id})">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    `;
+            } catch (error) {
+                alert('Bir hata oluştu: ' + error.message);
+            }
+        }
+        // Rezervasyon iptal
+        async function rezervasyonIptal(id) {
+            if (!confirm('Bu rezervasyonu iptal etmek istediğinize emin misiniz?')) {
+                return;
+            }
+            try {
+                const response = await fetch(`${API_URL}/api/rezervasyon/${id}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                if (result.success) {
+                    alert('Rezervasyon iptal edildi.');
+                    rezervasyonSorgula(); // Listeyi yenile
+                } else {
+                    alert('Hata: ' + result.message);
+                }
+            } catch (error) {
+                alert('Bir hata oluştu: ' + error.message);
+            }
+        }
+    </script>
+</body>
+</html>

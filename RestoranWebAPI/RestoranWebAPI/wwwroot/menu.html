@@ -1,0 +1,430 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menümüz - Restoran</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+            .header h1 {
+                font-size: 3em;
+                margin-bottom: 10px;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            }
+
+            .header p {
+                font-size: 1.2em;
+                opacity: 0.9;
+            }
+
+        .menu-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease;
+        }
+
+        .category-btn {
+            padding: 12px 30px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+            .category-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+                background: #667eea;
+                color: white;
+            }
+
+            .category-btn.active {
+                background: #667eea;
+                color: white;
+                transform: scale(1.05);
+            }
+
+        .menu-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .category-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-icon {
+            font-size: 1.5em;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+            .menu-item:hover {
+                transform: translateX(10px);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            }
+
+        .item-name {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            flex: 1;
+        }
+
+        .item-price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: white;
+            font-size: 1.5em;
+        }
+
+            .loading::after {
+                content: '...';
+                animation: dots 1.5s steps(4, end) infinite;
+            }
+
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            animation: shake 0.5s ease;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            color: #667eea;
+        }
+
+            .back-btn:hover {
+                transform: scale(1.1) rotate(360deg);
+                background: #667eea;
+                color: white;
+            }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                content: '.';
+            }
+
+            40% {
+                content: '..';
+            }
+
+            60%, 100% {
+                content: '...';
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .menu-section {
+                padding: 20px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+
+            .back-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2em;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Menümüz</h1>
+            <p>Lezzetli yemeklerimizi keşfedin</p>
+        </div>
+
+        <div class="menu-nav" id="categoryNav">
+            <!-- Kategoriler buraya yüklenecek -->
+        </div>
+
+        <div id="menuContent">
+            <div class="loading">Menü yükleniyor</div>
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'" title="Rezervasyon Yap">
+        📅
+    </button>
+
+    <script>
+        const API_URL = 'https://localhost:7083/api';
+        let allMenuData = {};
+        let currentCategory = 'all';
+
+        // Kategori ikonları
+        const categoryIcons = {
+            'Ana Yemek': '🍖',
+            'Corbalar': '🍲',
+            'Salatalar': '🥗',
+            'Tatlilar': '🍰',
+            'Icecekler': '🥤'
+        };
+
+        // Sayfa yüklendiğinde menüyü getir
+        window.addEventListener('DOMContentLoaded', loadMenu);
+
+        async function loadMenu() {
+            try {
+                const response = await fetch(`${API_URL}/menu`);
+
+                if (!response.ok) {
+                    throw new Error('Menü yüklenemedi');
+                }
+
+                allMenuData = await response.json();
+                displayCategoryButtons();
+                displayMenu('all');
+
+            } catch (error) {
+                console.error('Hata:', error);
+                document.getElementById('menuContent').innerHTML = `
+                        <div class="error">
+                            ❌ Menü yüklenirken bir hata oluştu: ${error.message}
+                        </div>
+                    `;
+            }
+        }
+
+        function displayCategoryButtons() {
+            const nav = document.getElementById('categoryNav');
+
+            // Tümünü göster butonu
+            let buttonsHTML = `
+                    <button class="category-btn active" onclick="filterCategory('all')">
+                        🌟 Tümü
+                    </button>
+                `;
+
+            // Kategori butonları
+            for (const kategori in allMenuData) {
+                const icon = categoryIcons[kategori] || '🍴';
+                buttonsHTML += `
+                        <button class="category-btn" onclick="filterCategory('${kategori}')">
+                            ${icon} ${kategori}
+                        </button>
+                    `;
+            }
+
+            nav.innerHTML = buttonsHTML;
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Aktif butonu güncelle
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            displayMenu(category);
+        }
+
+        function displayMenu(category) {
+            const content = document.getElementById('menuContent');
+            let html = '';
+
+            if (category === 'all') {
+                // Tüm kategorileri göster
+                for (const [kategoriAd, urunler] of Object.entries(allMenuData)) {
+                    if (urunler.length > 0) {
+                        const icon = categoryIcons[kategoriAd] || '🍴';
+                        html += createCategorySection(kategoriAd, urunler, icon);
+                    }
+                }
+            } else {
+                // Sadece seçili kategoriyi göster
+                const urunler = allMenuData[category] || [];
+                const icon = categoryIcons[category] || '🍴';
+                html += createCategorySection(category, urunler, icon);
+            }
+
+            if (html === '') {
+                html = '<div class="empty-message">Bu kategoride ürün bulunmamaktadır.</div>';
+            }
+
+            content.innerHTML = html;
+        }
+
+        function createCategorySection(kategoriAd, urunler, icon) {
+            let html = `
+                    <div class="menu-section">
+                        <h2 class="category-title">
+                            <span class="category-icon">${icon}</span>
+                            ${kategoriAd}
+                        </h2>
+                        <div class="menu-grid">
+                `;
+
+            urunler.forEach(urun => {
+                html += `
+                        <div class="menu-item">
+                            <span class="item-name">${urun.ad}</span>
+                            <span class="item-price">${urun.fiyat.toFixed(2)} ₺</span>
+                        </div>
+                    `;
+            });
+
+            html += `
+                        </div>
+                    </div>
+                `;
+
+            return html;
+        }
+    </script>
+</body>
+</html>
