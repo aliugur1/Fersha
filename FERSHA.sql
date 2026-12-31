@@ -1,3 +1,15 @@
+﻿-- Fersha Restoran veritabanı: tablolar, görünümler, saklı yordamlar ve örnek veriler.
+-- Buradaki kişi, telefon, e-posta ve şifrelerin hepsi örnektir.
+-- FERSHA adında bir veritabanı varsa betik hiçbir şeye dokunmadan durur.
+SET QUOTED_IDENTIFIER ON;
+SET NOCOUNT ON;
+GO
+IF DB_ID('FERSHA') IS NOT NULL
+BEGIN
+    RAISERROR('FERSHA veritabanı zaten var. Yeniden kurmak için önce onu yedekleyip silin.', 16, 1);
+    SET NOEXEC ON;
+END
+GO
 CREATE DATABASE FERSHA;
 GO
 USE FERSHA;
@@ -10,11 +22,11 @@ CREATE TABLE Kategori (
 );
 INSERT INTO Kategori (KategoriAd, KategoriSira)
 VALUES 
-    ('Ana Yemek', 1),
-    ('Corbalar', 2),
-    ('Salatalar', 3),
-    ('Tatlilar', 4),
-    ('Icecekler', 5);
+    (N'Ana Yemek', 1),
+    (N'Çorbalar', 2),
+    (N'Salatalar', 3),
+    (N'Tatlılar', 4),
+    (N'İçecekler', 5);
 GO
 CREATE TABLE Calisan (
     CalisanID INT IDENTITY(1,1) PRIMARY KEY,
@@ -30,15 +42,15 @@ CREATE TABLE Calisan (
 );
 INSERT INTO Calisan (CalisanAd, CalisanSoyad, CalisanTelefon, CalisanGorev, CalisanMaas, CalisanDurum)
 VALUES
-    ('Ali', 'Yilmaz', '05555555505', 'GARSON', 20000, 'AKTIF'),
-    ('Ayse', 'Demir', '05555555515', 'GARSON', 20000, 'AKTIF'),
-    ('Mehmet', 'Kaya', '05555555525', 'GARSON', 20000, 'IZINLI'),
-    ('Leyla', 'Celik', '05555555535', 'GARSON', 20000, 'AYRILDI'),
-    ('Rustu', 'Sahin', '05555555545', 'KASIYER', 22000, 'IZINLI'),
-    ('Fatma', 'Ozturk', '05555555565', 'KASIYER', 22000, 'AKTIF'),
-    ('Furkan', 'Arslan', '05555555575', 'ASCI', 25000, 'AKTIF'),
-    ('Ceyda', 'Aydin', '05555555585', 'ASCI', 25000, 'IZINLI'),
-    ('Rabia', 'Kurt', '05555555595', 'SEF', 30000, 'AKTIF');
+    (N'Deniz', N'Aksoy', '05550000001', 'GARSON', 20000, 'AKTIF'),
+    (N'Ece', N'Yıldız', '05550000002', 'GARSON', 20000, 'AKTIF'),
+    (N'Kerem', N'Toprak', '05550000003', 'GARSON', 20000, 'IZINLI'),
+    (N'Selin', N'Güneş', '05550000004', 'GARSON', 20000, 'AYRILDI'),
+    (N'Onur', N'Kılıç', '05550000005', 'KASIYER', 22000, 'IZINLI'),
+    (N'Melis', N'Çınar', '05550000006', 'KASIYER', 22000, 'AKTIF'),
+    (N'Barış', N'Uslu', '05550000007', 'ASCI', 25000, 'AKTIF'),
+    (N'Gizem', N'Eren', '05550000008', 'ASCI', 25000, 'IZINLI'),
+    (N'Tolga', N'Şen', '05550000009', 'SEF', 30000, 'AKTIF');
 GO
 CREATE TABLE Kullanici (
     KullaniciID INT IDENTITY(1,1) PRIMARY KEY,
@@ -54,12 +66,14 @@ CREATE TABLE Kullanici (
     
     CONSTRAINT FK_Kullanici_Calisan FOREIGN KEY (CalisanID) REFERENCES Calisan(CalisanID)
 );
-INSERT INTO Kullanici (KullaniciAdi, Sifre, Rol)
+-- Şifreler PBKDF2 özeti olarak tutulur. Örnek girişler: admin/admin123, mudur/mudur123,
+-- kasiyer1/kasa123, garson1/garson123. Gerçek kullanımda hepsini değiştirin.
+INSERT INTO Kullanici (KullaniciAdi, Sifre, CalisanID, Rol)
 VALUES 
-    ('admin', 'admin123', 'ADMIN'),
-    ('mudur', 'mudur123', 'MUDUR'),
-    ('kasiyer1', 'kasa123', 'KASIYER'),
-    ('garson1', 'garson123', 'GARSON');
+    ('admin', 'pbkdf2$100000$4We7vGwhw0cdN7Y3uD7apA==$/UXkJ3HwZKetkGRZqvElE2cdz5/mG1ylpkE2Dsz+J4g=', NULL, 'ADMIN'),
+    ('mudur', 'pbkdf2$100000$33RXQhXtiqXAt2TAw3JolA==$0l0nKAxn35abOD86r9wvTFfNwSKT0Fj2KHIyjpENnqA=', NULL, 'MUDUR'),
+    ('kasiyer1', 'pbkdf2$100000$vXIlhc9BDoPdzeJtCC8ZWg==$mFMa+MCWBwtkes1FogbVZq6dwtsM/WMbPIi/9snrRRg=', 6, 'KASIYER'),
+    ('garson1', 'pbkdf2$100000$FmPrlY/SDJhabf62IsJl/Q==$nhGvECvENTTRBmtVkuBsmbuSA9vgBsEfFqSGcB2w7pY=', 1, 'GARSON');
 GO
 CREATE TABLE Musteri (
     MusteriID INT IDENTITY(1,1) PRIMARY KEY,
@@ -69,15 +83,15 @@ CREATE TABLE Musteri (
     MusteriMail NVARCHAR(50) NULL,
     OlusturmaTarihi DATETIME2 DEFAULT GETDATE()
 );
-CREATE UNIQUE INDEX UQ_MusteriTelefon ON Musteri(MusteriTelefon) WHERE MusteriTelefon IS NOT NULL;-- Sadece dolu telefon numaralar�n� unique yap
+CREATE UNIQUE INDEX UQ_MusteriTelefon ON Musteri(MusteriTelefon) WHERE MusteriTelefon IS NOT NULL; -- Yalnızca dolu telefon numaraları benzersiz olsun
 INSERT INTO Musteri (MusteriAd, MusteriSoyad, MusteriTelefon, MusteriMail)
 VALUES 
-    ('Ali', 'Ugur', '05555555551', 'ali@gmail.com'),
-    ('Rustu', 'Ferliarslan', '05555555552', 'rustu@gmail.com'),
-    ('Furkan', 'Sahin', '05555555553', 'furkan@hotmail.com'),
-    ('Ahmet', 'Korku', '05555555554', NULL),
-    ('Yunus', 'Ilgaz', '05555555556', 'yunus@yahoo.com'),
-    ('Mucahit', 'Duman', '05555555557', NULL);
+    (N'Aylin', N'Koç', '05550000101', 'aylin@example.com'),
+    (N'Mert', N'Sezer', '05550000102', 'mert@example.com'),
+    (N'Derya', N'Polat', '05550000103', 'derya@example.com'),
+    (N'Cem', N'Aydın', '05550000104', NULL),
+    (N'Naz', N'Erdem', '05550000105', 'naz@example.com'),
+    (N'Umut', N'Bulut', '05550000106', NULL);
 GO
 CREATE TABLE Masa (
     MasaID INT IDENTITY(1,1) PRIMARY KEY,
@@ -88,14 +102,14 @@ CREATE TABLE Masa (
 );
 INSERT INTO Masa (MasaKod, MasaKapasite, MasaDurum)
 VALUES
-    ('A1', 2, 'REZERVE'),
-    ('A2', 4, 'DOLU'),
+    ('A1', 2, 'UYGUN'),
+    ('A2', 4, 'UYGUN'),
     ('A3', 4, 'UYGUN'),
-    ('A4', 6, 'DOLU'),
+    ('A4', 6, 'UYGUN'),
     ('A5', 8, 'TEMIZLIKTE'),
-    ('B1', 2, 'REZERVE'),
+    ('B1', 2, 'UYGUN'),
     ('B2', 4, 'UYGUN'),
-    ('B3', 4, 'DOLU'),
+    ('B3', 4, 'UYGUN'),
     ('B4', 6, 'UYGUN'),
     ('B5', 8, 'UYGUN');
 GO
@@ -113,21 +127,21 @@ CREATE TABLE Menu (
 );
 INSERT INTO Menu (KategoriID, MenuDetay, MenuTutar, MenuSure, MenuStokDurum)
 VALUES 
-    (1, 'Izgara Tavuk', 180, 20, 'VAR'),
-    (1, 'Kofte Menu', 200, 25, 'VAR'),
-    (1, 'Lazanya', 150, 30, 'YOK'),
-    (2, 'Mercimek Corbasi', 80, 10, 'VAR'),
-    (2, 'Ezogelin Corbasi', 80, 10, 'VAR'),
-    (1, 'Etliekmek', 250, 20, 'VAR'),
-    (3, 'Coban Salata', 60, 5, 'VAR'),
-    (3, 'Mevsim Salata', 70, 5, 'VAR'),
-    (4, 'Sutlac', 90, 5, 'VAR'),
-    (4, 'Baklava', 120, 5, 'VAR'),
-    (5, 'Kola', 40, 1, 'VAR'),
-    (5, 'Ayran', 25, 1, 'VAR'),
-    (5, 'Su', 10, 1, 'VAR'),
-    (5, 'Cay', 20, 3, 'VAR'),
-    (5, 'Turk Kahvesi', 50, 5, 'VAR');
+    (1, N'Izgara Tavuk', 180, 20, 'VAR'),
+    (1, N'Köfte Menü', 200, 25, 'VAR'),
+    (1, N'Lazanya', 150, 30, 'YOK'),
+    (2, N'Mercimek Çorbası', 80, 10, 'VAR'),
+    (2, N'Ezogelin Çorbası', 80, 10, 'VAR'),
+    (1, N'Etliekmek', 250, 20, 'VAR'),
+    (3, N'Çoban Salata', 60, 5, 'VAR'),
+    (3, N'Mevsim Salata', 70, 5, 'VAR'),
+    (4, N'Sütlaç', 90, 5, 'VAR'),
+    (4, N'Baklava', 120, 5, 'VAR'),
+    (5, N'Kola', 40, 1, 'VAR'),
+    (5, N'Ayran', 25, 1, 'VAR'),
+    (5, N'Su', 10, 1, 'VAR'),
+    (5, N'Çay', 20, 3, 'VAR'),
+    (5, N'Türk Kahvesi', 50, 5, 'VAR');
 GO
 CREATE TABLE Rezervasyon (
     RezervasyonID INT IDENTITY(1,1) PRIMARY KEY,
@@ -147,12 +161,6 @@ CREATE TABLE Rezervasyon (
     CONSTRAINT FK_Rezervasyon_Masa FOREIGN KEY (MasaID) 
         REFERENCES Masa(MasaID)
 );
-INSERT INTO Rezervasyon (MusteriID, MasaID, RezervasyonBaslangic, RezervasyonBitis, RezervasyonKisiSayisi, RezervasyonDurum)
-VALUES 
-    (4, 1, '2025-12-20 19:00', '2025-12-20 21:00', 2, 'ONAYLI'),
-    (5, 6, '2025-12-20 19:00', '2025-12-20 21:00', 2, 'ONAYLI'),
-    (6, 10, '2025-12-20 19:00', '2025-12-20 21:00', 8, 'ONAYLI');
-GO
 CREATE TABLE Siparis (
     SiparisID INT IDENTITY(1,1) PRIMARY KEY,
     MasaID INT NOT NULL,
@@ -169,15 +177,6 @@ CREATE TABLE Siparis (
     CONSTRAINT FK_Siparis_Rezervasyon FOREIGN KEY (RezervasyonID) REFERENCES Rezervasyon(RezervasyonID),
     CONSTRAINT FK_Siparis_Calisan FOREIGN KEY (CalisanID) REFERENCES Calisan(CalisanID)
 );
-INSERT INTO Siparis (MasaID, RezervasyonID, CalisanID, SiparisTutar, SiparisZaman, SiparisDurum)
-VALUES 
-    (2, NULL, 1, 180, GETDATE(), 'HAZIR'),
-    (4, NULL, 1, 250, GETDATE(), 'HAZIRLANIYOR'),
-    (8, NULL, 2, 80, GETDATE(), 'TESLIM'),
-    (1, 1, 2, 200, GETDATE(), 'HAZIRLANIYOR'),
-    (6, 2, 1, 180, GETDATE(), 'HAZIR'),
-    (10, 3, 1, 80, GETDATE(), 'IPTAL');
-GO
 CREATE TABLE SiparisDetay (
     SiparisDetayID INT IDENTITY(1,1) PRIMARY KEY,
     SiparisID INT NOT NULL,
@@ -193,15 +192,6 @@ CREATE TABLE SiparisDetay (
     CONSTRAINT FK_SiparisDetay_Menu FOREIGN KEY (MenuID) 
         REFERENCES Menu(MenuID)
 );
-INSERT INTO SiparisDetay (SiparisID, MenuID, SiparisAdet, SiparisBirimFiyat, SiparisDetayDurum)
-VALUES
-    (1, 1, 1, 180, 'HAZIR'),
-    (2, 6, 1, 250, 'HAZIRLANIYOR'),
-    (3, 4, 1, 80, 'TESLIM'),
-    (4, 2, 1, 200, 'HAZIRLANIYOR'),
-    (5, 1, 1, 180, 'HAZIR'),
-    (6, 4, 1, 80, 'IPTAL');
-GO
 CREATE TABLE DoluMasa (
     CalisanID INT NOT NULL,
     MasaID INT NOT NULL,
@@ -211,15 +201,6 @@ CREATE TABLE DoluMasa (
     CONSTRAINT FK_DoluMasa_Calisan FOREIGN KEY (CalisanID) REFERENCES Calisan(CalisanID),
     CONSTRAINT FK_DoluMasa_Masa FOREIGN KEY (MasaID) REFERENCES Masa(MasaID)
 );
-INSERT INTO DoluMasa (CalisanID, MasaID)
-VALUES
-    (1, 2),
-    (1, 4),
-    (2, 8),
-    (2, 1),
-    (1, 6),
-    (1, 10);
-GO
 CREATE TABLE Mutfak (
     MutfakID INT IDENTITY(1,1) PRIMARY KEY,
     SiparisDetayID INT NOT NULL,
@@ -233,15 +214,6 @@ CREATE TABLE Mutfak (
     CONSTRAINT FK_Mutfak_SiparisDetay FOREIGN KEY (SiparisDetayID) REFERENCES SiparisDetay(SiparisDetayID),
     CONSTRAINT FK_Mutfak_Calisan FOREIGN KEY (CalisanID) REFERENCES Calisan(CalisanID)
 );
-INSERT INTO Mutfak (SiparisDetayID, CalisanID, MutfakSure, MutfakDurum)
-VALUES 
-    (1, 7, 20, 'HAZIR'),
-    (2, 7, 20, 'HAZIRLANIYOR'),
-    (3, 7, 10, 'TESLIM'),
-    (4, 7, 25, 'HAZIRLANIYOR'),
-    (5, 7, 20, 'HAZIR'),
-    (6, 7, 10, 'IPTAL');
-GO
 CREATE TABLE Odeme (
     OdemeID INT IDENTITY(1,1) PRIMARY KEY,
     SiparisID INT NOT NULL,
@@ -254,14 +226,6 @@ CREATE TABLE Odeme (
     
     CONSTRAINT FK_Odeme_Siparis FOREIGN KEY (SiparisID) REFERENCES Siparis(SiparisID)
 );
-INSERT INTO Odeme (SiparisID, OdemeTutar, OdemeZaman, OdemeYontem, OdemeDurum)
-VALUES
-    (1, 180, GETDATE(), 'NAKIT', 'ODENDI'),
-    (2, 250, GETDATE(), 'KART', 'BEKLEMEDE'),
-    (3, 80, GETDATE(), 'QR', 'ODENDI'),
-    (4, 200, GETDATE(), 'KART', 'ODENDI'),
-    (5, 180, GETDATE(), 'NAKIT', 'ODENDI');
-GO
 CREATE TABLE IslemLog (
     LogID INT IDENTITY(1,1) PRIMARY KEY,
     KullaniciID INT NOT NULL,
@@ -299,16 +263,16 @@ CREATE TABLE Stok (
 );
 INSERT INTO Stok (UrunAd, Birim, Miktar, MinMiktar, BirimFiyat)
 VALUES 
-    ('Tavuk Gogsu', 'KG', 50, 10, 150),
-    ('Kiyma', 'KG', 30, 8, 350),
+    (N'Tavuk Göğsü', 'KG', 50, 10, 150),
+    (N'Kıyma', 'KG', 30, 8, 350),
     ('Makarna', 'KG', 20, 5, 50),
-    ('Domates', 'KG', 25, 10, 40),
-    ('Sogan', 'KG', 15, 5, 30),
-    ('Pirinc', 'KG', 40, 10, 80),
+    ('Domates', 'KG', 8, 10, 40),
+    (N'Soğan', 'KG', 15, 5, 30),
+    (N'Pirinç', 'KG', 40, 10, 80),
     ('Un', 'KG', 25, 10, 45),
-    ('Seker', 'KG', 20, 5, 55),
+    (N'Şeker', 'KG', 20, 5, 55),
     ('Tuz', 'KG', 10, 3, 25),
-    ('Zeytinyagi', 'LT', 15, 5, 250),
+    (N'Zeytinyağı', 'LT', 15, 5, 250),
     ('Kola', 'ADET', 100, 20, 15),
     ('Ayran', 'ADET', 80, 20, 10),
     ('Su', 'ADET', 200, 50, 5);
@@ -394,36 +358,6 @@ WHERE Miktar <= MinMiktar;
 GO
 
 
-CREATE PROCEDURE sp_KullaniciGiris
-    @KullaniciAdi NVARCHAR(30),
-    @Sifre NVARCHAR(100)
-AS
-BEGIN
-    SET NOCOUNT ON;
-    DECLARE @KullaniciID INT;
-    
-    SELECT @KullaniciID = KullaniciID 
-    FROM Kullanici 
-    WHERE KullaniciAdi = @KullaniciAdi 
-      AND Sifre = @Sifre 
-      AND Durum = 'AKTIF';
-    
-    IF @KullaniciID IS NOT NULL
-    BEGIN
-        UPDATE Kullanici SET SonGiris = GETDATE() WHERE KullaniciID = @KullaniciID;
-        
-        SELECT k.KullaniciID, k.KullaniciAdi, k.Rol, 
-               c.CalisanAd, c.CalisanSoyad
-        FROM Kullanici k
-        LEFT JOIN Calisan c ON k.CalisanID = c.CalisanID
-        WHERE k.KullaniciID = @KullaniciID;
-    END
-    ELSE
-    BEGIN
-        SELECT NULL AS KullaniciID, 'HATALI' AS Durum;
-    END
-END;
-GO
 CREATE PROCEDURE sp_MasaDurumGuncelle
     @MasaID INT,
     @YeniDurum NVARCHAR(13)
@@ -453,7 +387,8 @@ BEGIN
     DECLARE @MasaID INT;
     
     UPDATE Odeme SET OdemeDurum = 'ODENDI' WHERE SiparisID = @SiparisID;
-    UPDATE Siparis SET SiparisDurum = 'TESLIM' WHERE SiparisID = @SiparisID;
+    -- Detay ve mutfak kayıtları da kapanır, ödenen sipariş mutfakta bekler görünmez
+    EXEC sp_SiparisDurumGuncelle @SiparisID, 'TESLIM';
     
     SELECT @MasaID = MasaID FROM Siparis WHERE SiparisID = @SiparisID;
     
@@ -543,18 +478,24 @@ BEGIN
     SELECT @BirimFiyat = MenuTutar, @MenuSure = MenuSure FROM Menu WHERE MenuID = @MenuID;
     SELECT TOP 1 @AsciID = CalisanID FROM Calisan WHERE CalisanGorev = 'ASCI' AND CalisanDurum = 'AKTIF';
     
+    SET XACT_ABORT ON;
+    BEGIN TRANSACTION;
+    
     INSERT INTO SiparisDetay (SiparisID, MenuID, SiparisAdet, SiparisBirimFiyat, SiparisDetayDurum, DetayNot)
     VALUES (@SiparisID, @MenuID, @Adet, @BirimFiyat, 'HAZIRLANIYOR', @Not);
     
     DECLARE @DetayID INT = SCOPE_IDENTITY();
     
-    INSERT INTO Mutfak (SiparisDetayID, CalisanID, MutfakSure, MutfakDurum)
-    VALUES (@DetayID, @AsciID, @MenuSure, 'HAZIRLANIYOR');
+    -- Aktif aşçı yoksa sipariş yine de alınır, yalnızca mutfak kaydı açılmaz
+    IF @AsciID IS NOT NULL
+        INSERT INTO Mutfak (SiparisDetayID, CalisanID, MutfakSure, MutfakDurum)
+        VALUES (@DetayID, @AsciID, @MenuSure, 'HAZIRLANIYOR');
     
     UPDATE Siparis 
     SET SiparisTutar = (SELECT SUM(SiparisAdet * SiparisBirimFiyat) FROM SiparisDetay WHERE SiparisID = @SiparisID)
     WHERE SiparisID = @SiparisID;
     
+    COMMIT;
     SELECT @DetayID AS SiparisDetayID;
 END;
 GO
@@ -563,16 +504,30 @@ CREATE PROCEDURE sp_SiparisUrunSil
 AS
 BEGIN
     SET NOCOUNT ON;
-    DECLARE @SiparisID INT;
+    SET XACT_ABORT ON;
+    DECLARE @SiparisID INT, @MasaID INT;
     
-    SELECT @SiparisID = SiparisID FROM SiparisDetay WHERE SiparisDetayID = @SiparisDetayID;
+    SELECT @SiparisID = s.SiparisID, @MasaID = s.MasaID
+    FROM SiparisDetay sd
+    INNER JOIN Siparis s ON sd.SiparisID = s.SiparisID
+    WHERE sd.SiparisDetayID = @SiparisDetayID;
     
+    BEGIN TRANSACTION;
     DELETE FROM Mutfak WHERE SiparisDetayID = @SiparisDetayID;
     DELETE FROM SiparisDetay WHERE SiparisDetayID = @SiparisDetayID;
     
     UPDATE Siparis 
     SET SiparisTutar = ISNULL((SELECT SUM(SiparisAdet * SiparisBirimFiyat) FROM SiparisDetay WHERE SiparisID = @SiparisID), 0)
     WHERE SiparisID = @SiparisID;
+    
+    -- Son ürün de silindiyse sipariş iptal olur ve masa boşalır
+    IF NOT EXISTS (SELECT 1 FROM SiparisDetay WHERE SiparisID = @SiparisID)
+    BEGIN
+        UPDATE Siparis SET SiparisDurum = 'IPTAL' WHERE SiparisID = @SiparisID;
+        DELETE FROM DoluMasa WHERE MasaID = @MasaID;
+        UPDATE Masa SET MasaDurum = 'UYGUN' WHERE MasaID = @MasaID AND MasaDurum = 'DOLU';
+    END
+    COMMIT;
 END;
 GO
 CREATE PROCEDURE sp_OdemeEkle
@@ -632,7 +587,15 @@ CREATE PROCEDURE sp_RezervasyonEkle
 AS
 BEGIN
     SET NOCOUNT ON;
+    SET XACT_ABORT ON;
     DECLARE @MusteriID INT;
+    
+    BEGIN TRANSACTION;
+    -- Aynı masada saatleri çakışan ikinci rezervasyon alınmaz
+    IF EXISTS (SELECT 1 FROM Rezervasyon WITH (UPDLOCK, HOLDLOCK)
+               WHERE MasaID = @MasaID AND RezervasyonDurum IN ('BEKLIYOR', 'ONAYLI')
+                 AND RezervasyonBaslangic < @Bitis AND RezervasyonBitis > @Baslangic)
+        THROW 50001, N'Bu masa seçilen saatlerde başka bir rezervasyona ayrılmış.', 1;
     
     IF @MusteriTelefon IS NOT NULL
         SELECT @MusteriID = MusteriID FROM Musteri WHERE MusteriTelefon = @MusteriTelefon;
@@ -647,7 +610,9 @@ BEGIN
     INSERT INTO Rezervasyon (MusteriID, MasaID, RezervasyonBaslangic, RezervasyonBitis, RezervasyonKisiSayisi, RezervasyonDurum, RezervasyonNot)
     VALUES (@MusteriID, @MasaID, @Baslangic, @Bitis, @KisiSayisi, 'BEKLIYOR', @Not);
     
-    SELECT SCOPE_IDENTITY() AS RezervasyonID, @MusteriID AS MusteriID;
+    DECLARE @RezervasyonID INT = SCOPE_IDENTITY();
+    COMMIT;
+    SELECT @RezervasyonID AS RezervasyonID, @MusteriID AS MusteriID;
 END;
 GO
 CREATE PROCEDURE sp_RezervasyonOnayla
@@ -660,7 +625,12 @@ BEGIN
     UPDATE Rezervasyon SET RezervasyonDurum = 'ONAYLI' WHERE RezervasyonID = @RezervasyonID;
     
     SELECT @MasaID = MasaID FROM Rezervasyon WHERE RezervasyonID = @RezervasyonID;
-    UPDATE Masa SET MasaDurum = 'REZERVE' WHERE MasaID = @MasaID;
+    -- Masa yalnızca rezervasyon bugünse ve boşsa ayrılır
+    UPDATE Masa SET MasaDurum = 'REZERVE'
+    WHERE MasaID = @MasaID AND MasaDurum = 'UYGUN'
+      AND EXISTS (SELECT 1 FROM Rezervasyon WHERE RezervasyonID = @RezervasyonID
+                  AND CAST(RezervasyonBaslangic AS DATE) = CAST(GETDATE() AS DATE)
+                  AND RezervasyonBitis > GETDATE());
 END;
 GO
 CREATE PROCEDURE sp_RezervasyonIptal
@@ -673,7 +643,12 @@ BEGIN
     SELECT @MasaID = MasaID FROM Rezervasyon WHERE RezervasyonID = @RezervasyonID;
     
     UPDATE Rezervasyon SET RezervasyonDurum = 'IPTAL' WHERE RezervasyonID = @RezervasyonID;
-    UPDATE Masa SET MasaDurum = 'UYGUN' WHERE MasaID = @MasaID;
+    -- Müşterisi olan ya da bugün başka onaylı rezervasyonu bulunan masa boşaltılmaz
+    UPDATE Masa SET MasaDurum = 'UYGUN'
+    WHERE MasaID = @MasaID AND MasaDurum = 'REZERVE'
+      AND NOT EXISTS (SELECT 1 FROM Rezervasyon WHERE MasaID = @MasaID AND RezervasyonDurum = 'ONAYLI'
+                      AND CAST(RezervasyonBaslangic AS DATE) = CAST(GETDATE() AS DATE)
+                      AND RezervasyonBitis > GETDATE());
 END;
 GO
 CREATE PROCEDURE sp_MutfakDurumGuncelle
@@ -781,4 +756,70 @@ BEGIN
     GROUP BY c.CalisanAd, c.CalisanSoyad
     ORDER BY ToplamTutar DESC;
 END;
+GO
+
+-- ==================== ÖRNEK SİPARİŞ VE REZERVASYONLAR ====================
+-- Raporlar boş açılmasın diye son 14 güne ödenmiş siparişler eklenir.
+DECLARE @Gun INT = 14, @No INT, @Zaman DATETIME2, @SiparisID INT, @Masa INT, @Garson INT, @Yontem NVARCHAR(7);
+DECLARE @Yeni TABLE (ID INT);
+WHILE @Gun >= 1
+BEGIN
+    SET @No = 0;
+    WHILE @No < 5 + (@Gun * 3) % 4
+    BEGIN
+        SET @Zaman = DATEADD(MINUTE, 720 + @No * 75, CAST(CAST(DATEADD(DAY, -@Gun, GETDATE()) AS DATE) AS DATETIME2));
+        SET @Masa = 1 + (@Gun * 3 + @No * 7) % 10;
+        SET @Garson = 1 + (@Gun + @No) % 2;
+        SET @Yontem = CASE (@Gun + @No * 2) % 5 WHEN 0 THEN 'QR' WHEN 1 THEN 'NAKIT' WHEN 3 THEN 'NAKIT' ELSE 'KART' END;
+        
+        INSERT INTO Siparis (MasaID, CalisanID, SiparisZaman, SiparisDurum) VALUES (@Masa, @Garson, @Zaman, 'TESLIM');
+        SET @SiparisID = SCOPE_IDENTITY();
+        
+        INSERT INTO SiparisDetay (SiparisID, MenuID, SiparisAdet, SiparisBirimFiyat, SiparisDetayDurum)
+        SELECT @SiparisID, MenuID, 1 + (MenuID + @No + @Gun) % 3, MenuTutar, 'TESLIM'
+        FROM Menu
+        WHERE MenuStokDurum = 'VAR'
+          AND MenuID IN (1 + (@Gun + @No) % 2, 4 + (@Gun * 2 + @No) % 3, 7 + (@No + @Gun) % 4, 11 + (@Gun + @No * 3) % 5);
+        
+        UPDATE Siparis SET SiparisTutar = (SELECT SUM(SiparisAdet * SiparisBirimFiyat) FROM SiparisDetay WHERE SiparisID = @SiparisID)
+        WHERE SiparisID = @SiparisID;
+        INSERT INTO Odeme (SiparisID, OdemeTutar, OdemeZaman, OdemeYontem, OdemeDurum)
+        SELECT SiparisID, SiparisTutar, DATEADD(MINUTE, 50, @Zaman), @Yontem, 'ODENDI' FROM Siparis WHERE SiparisID = @SiparisID;
+        SET @No += 1;
+    END
+    SET @Gun -= 1;
+END
+
+-- Şu an açık olan masalar
+INSERT INTO @Yeni EXEC sp_YeniSiparis @MasaID = 2, @CalisanID = 1;
+SELECT @SiparisID = MAX(ID) FROM @Yeni;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 1, 2;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 7, 1;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 12, 2;
+EXEC sp_SiparisDurumGuncelle @SiparisID, 'HAZIR';
+
+DELETE FROM @Yeni;
+INSERT INTO @Yeni EXEC sp_YeniSiparis @MasaID = 4, @CalisanID = 2;
+SELECT @SiparisID = MAX(ID) FROM @Yeni;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 6, 4;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 4, 4;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 12, 4;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 10, 2;
+
+DELETE FROM @Yeni;
+INSERT INTO @Yeni EXEC sp_YeniSiparis @MasaID = 8, @CalisanID = 1;
+SELECT @SiparisID = MAX(ID) FROM @Yeni;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 2, 2;
+INSERT INTO @Yeni EXEC sp_SiparisUrunEkle @SiparisID, 14, 3;
+
+-- Yarın ve sonraki günler için rezervasyonlar
+DECLARE @Yarin DATETIME2 = DATEADD(HOUR, 19, CAST(CAST(DATEADD(DAY, 1, GETDATE()) AS DATE) AS DATETIME2));
+INSERT INTO Rezervasyon (MusteriID, MasaID, RezervasyonBaslangic, RezervasyonBitis, RezervasyonKisiSayisi, RezervasyonDurum, RezervasyonNot)
+VALUES
+    (4, 1, @Yarin, DATEADD(HOUR, 2, @Yarin), 2, 'ONAYLI', NULL),
+    (5, 6, @Yarin, DATEADD(HOUR, 2, @Yarin), 2, 'BEKLIYOR', N'Cam kenarı'),
+    (6, 10, DATEADD(DAY, 1, @Yarin), DATEADD(HOUR, 26, @Yarin), 8, 'ONAYLI', N'Doğum günü'),
+    (1, 3, DATEADD(DAY, 2, @Yarin), DATEADD(HOUR, 50, @Yarin), 4, 'IPTAL', NULL);
+GO
+SET NOEXEC OFF;
 GO

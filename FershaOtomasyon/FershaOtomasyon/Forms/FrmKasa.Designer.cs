@@ -84,6 +84,7 @@
             grpSiparis.Controls.Add(cmbSiparis);
             grpSiparis.ForeColor = Color.Gainsboro;
             grpSiparis.Location = new Point(12, 70);
+            grpSiparis.RoundingInt = 5;
             grpSiparis.Name = "grpSiparis";
             grpSiparis.Size = new Size(1716, 90);
             grpSiparis.TabIndex = 1;
@@ -97,6 +98,7 @@
             cmbSiparis.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbSiparis.FlatStyle = FlatStyle.Flat;
             cmbSiparis.Font = new Font("Segoe UI", 12F);
+            cmbSiparis.ForeColor = Color.FromArgb(40, 45, 55);
             cmbSiparis.FormattingEnabled = true;
             cmbSiparis.ItemHeight = 28;
             cmbSiparis.Location = new Point(15, 35);
@@ -126,6 +128,7 @@
             grpDetay.Controls.Add(dgvDetay);
             grpDetay.ForeColor = Color.Gainsboro;
             grpDetay.Location = new Point(12, 170);
+            grpDetay.RoundingInt = 5;
             grpDetay.Name = "grpDetay";
             grpDetay.Size = new Size(1716, 560);
             grpDetay.TabIndex = 2;
@@ -162,6 +165,7 @@
             grpOdeme.Controls.Add(lblToplamBaslik);
             grpOdeme.ForeColor = Color.Gainsboro;
             grpOdeme.Location = new Point(12, 740);
+            grpOdeme.RoundingInt = 5;
             grpOdeme.Name = "grpOdeme";
             grpOdeme.Size = new Size(1716, 180);
             grpOdeme.TabIndex = 3;
@@ -187,7 +191,7 @@
             lblToplam.Name = "lblToplam";
             lblToplam.Size = new Size(250, 50);
             lblToplam.TabIndex = 1;
-            lblToplam.Text = "0,00 ₺";
+            lblToplam.Text = "₺0,00";
             lblToplam.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lblOdenen

@@ -57,6 +57,8 @@ namespace FershaOtomasyon.Forms
             tableLayoutMasalar.ColumnStyles.Clear();
             tableLayoutMasalar.RowStyles.Clear();
 
+            RezerveleriEsitle();
+
             // Masaları getir
             string query = @"SELECT m.MasaID, m.MasaKod, m.MasaKapasite, m.MasaDurum,
                             s.SiparisID, s.SiparisTutar
@@ -171,6 +173,70 @@ namespace FershaOtomasyon.Forms
         }
 
         /// <summary>
+        /// Bugün onaylı rezervasyonu olan boş masaları REZERVE yapar, rezervasyonu
+        /// iptal olan ya da saati geçen masaları yeniden boşa çıkarır.
+        /// </summary>
+        private void RezerveleriEsitle()
+        {
+            const string bekleyen = @"EXISTS (SELECT 1 FROM Rezervasyon r
+                WHERE r.MasaID = Masa.MasaID AND r.RezervasyonDurum = 'ONAYLI'
+                AND CAST(r.RezervasyonBaslangic AS DATE) = CAST(GETDATE() AS DATE)
+                AND r.RezervasyonBitis > GETDATE()
+                AND NOT EXISTS (SELECT 1 FROM Siparis s WHERE s.RezervasyonID = r.RezervasyonID))";
+
+            Database.ExecuteNonQuery($@"
+                UPDATE Masa SET MasaDurum = 'REZERVE' WHERE MasaDurum = 'UYGUN' AND {bekleyen};
+                UPDATE Masa SET MasaDurum = 'UYGUN' WHERE MasaDurum = 'REZERVE' AND NOT {bekleyen}
+                AND EXISTS (SELECT 1 FROM Rezervasyon r WHERE r.MasaID = Masa.MasaID
+                    AND r.RezervasyonBaslangic >= DATEADD(DAY, -7, GETDATE()));");
+        }
+
+        /// <summary>
+        /// Rezerve masaya gelen müşteri için sipariş açar.
+        /// </summary>
+        private void RezerveMasayiAc(int masaID)
+        {
+            DataTable dt = Database.ExecuteQuery(@"
+                SELECT TOP 1 r.RezervasyonID, r.RezervasyonBaslangic, m.MusteriAd + ' ' + m.MusteriSoyad AS Musteri
+                FROM Rezervasyon r
+                INNER JOIN Musteri m ON r.MusteriID = m.MusteriID
+                WHERE r.MasaID = @MasaID AND r.RezervasyonDurum = 'ONAYLI'
+                AND CAST(r.RezervasyonBaslangic AS DATE) = CAST(GETDATE() AS DATE)
+                AND r.RezervasyonBitis > GETDATE()
+                AND NOT EXISTS (SELECT 1 FROM Siparis s WHERE s.RezervasyonID = r.RezervasyonID)
+                ORDER BY r.RezervasyonBaslangic",
+                new System.Data.SqlClient.SqlParameter[] {
+                    new System.Data.SqlClient.SqlParameter("@MasaID", masaID)
+                });
+
+            string bilgi = "Bu masa rezerve.";
+            int rezervasyonID = 0;
+            if (dt.Rows.Count > 0)
+            {
+                DateTime baslangic = Convert.ToDateTime(dt.Rows[0]["RezervasyonBaslangic"]);
+                bilgi = $"Bu masa {baslangic:HH:mm} için {dt.Rows[0]["Musteri"]} adına rezerve.";
+
+                // Saatine bir saatten fazla varsa oturan kişi rezervasyon sahibi sayılmaz
+                if (DateTime.Now >= baslangic.AddHours(-1))
+                    rezervasyonID = Convert.ToInt32(dt.Rows[0]["RezervasyonID"]);
+            }
+
+            DialogResult sonuc = MessageBox.Show(
+                bilgi + "\n\nSipariş açmak ister misiniz?",
+                "Rezerve Masa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (sonuc == DialogResult.Yes)
+            {
+                FrmSiparis frm = new FrmSiparis(masaID, rezervasyonID);
+                frm.ShowDialog();
+                MasalariYukle(); // Yenile
+            }
+        }
+
+        /// <summary>
         /// Masa sayısına göre optimal satır/sütun düzeni hesaplar
         /// Amaç: Kareye yakın, dengeli bir ızgara oluşturmak
         /// </summary>
@@ -251,12 +317,7 @@ namespace FershaOtomasyon.Forms
                 }
                 else if (durum == "REZERVE")
                 {
-                    MessageBox.Show(
-                        "Bu masa rezerve edilmiş!",
-                        "Bilgi",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information
-                    );
+                    RezerveMasayiAc(masaID);
                 }
                 else if (durum == "TEMIZLIKTE")
                 {

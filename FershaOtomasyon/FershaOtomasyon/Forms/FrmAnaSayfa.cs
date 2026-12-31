@@ -18,7 +18,7 @@ namespace FershaOtomasyon.Forms
         {
             if (keyData == Keys.Escape)
             {
-                this.Close();
+                btnCikis_Click(this, EventArgs.Empty);
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
@@ -35,6 +35,7 @@ namespace FershaOtomasyon.Forms
                 lblKullanici.Text = $"👤 {Oturum.KullaniciAdi}";
             }
 
+            this.FormClosed += (s, args) => timerTarih.Dispose();
             timerTarih = new System.Windows.Forms.Timer();
             timerTarih.Interval = 1000;
             timerTarih.Tick += TimerTarih_Tick;
@@ -46,6 +47,8 @@ namespace FershaOtomasyon.Forms
             {
                 btnYonetim.Enabled = false;
                 btnYonetim.ColorBackground = System.Drawing.Color.FromArgb(80, 80, 80);
+                btnRaporlar.Enabled = false;
+                btnRaporlar.ColorBackground = System.Drawing.Color.FromArgb(80, 80, 80);
             }
 
             // Hoş geldiniz mesajı göster
@@ -134,6 +137,8 @@ namespace FershaOtomasyon.Forms
 
         private void btnRaporlar_Click(object sender, EventArgs e)
         {
+            if (!Oturum.AdminMi) return;
+
             AcilisAnimasyonu();
             FormAc(new FrmRaporlar());
         }
@@ -162,9 +167,6 @@ namespace FershaOtomasyon.Forms
 
             if (sonuc == DialogResult.Yes)
             {
-                Oturum.Temizle();
-                timerTarih?.Stop();
-                timerTarih?.Dispose();
                 this.Close();
             }
         }
@@ -172,10 +174,13 @@ namespace FershaOtomasyon.Forms
         private void AcilisAnimasyonu()
         {
             this.Opacity = 0.95;
-            System.Threading.Tasks.Task.Delay(50).ContinueWith(_ =>
+            var zamanlayici = new System.Windows.Forms.Timer { Interval = 50 };
+            zamanlayici.Tick += (s, args) =>
             {
-                this.Invoke((MethodInvoker)delegate { this.Opacity = 1.0; });
-            });
+                zamanlayici.Dispose();
+                if (!this.IsDisposed) this.Opacity = 1.0;
+            };
+            zamanlayici.Start();
         }
     }
 }

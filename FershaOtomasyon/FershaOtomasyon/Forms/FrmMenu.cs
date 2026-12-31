@@ -33,6 +33,10 @@ namespace FershaOtomasyon.Forms
             dgvMenu.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvMenu.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvMenu.EnableHeadersVisualStyles = false;
+            dgvMenu.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvMenu.RowHeadersVisible = false;
+            dgvMenu.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvMenu.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             // DataGridView boyut ayarları - TAM EKRAN KULLAN
             dgvMenu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -177,8 +181,7 @@ namespace FershaOtomasyon.Forms
             }
 
             decimal fiyat;
-            var culture = new CultureInfo("tr-TR");
-            if (!decimal.TryParse(txtFiyat.Text.Replace(".", ","), NumberStyles.Any, culture, out fiyat) || fiyat < 0)
+            if (!Sayi.Oku(txtFiyat.Text, out fiyat) || fiyat < 0)
             {
                 MessageBox.Show("Geçerli bir fiyat girin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

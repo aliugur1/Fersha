@@ -96,6 +96,7 @@ namespace FershaOtomasyon.Forms
             grpMasa.Controls.Add(lblMasa);
             grpMasa.ForeColor = Color.Gainsboro;
             grpMasa.Location = new Point(12, 70);
+            grpMasa.RoundingInt = 5;
             grpMasa.Name = "grpMasa";
             grpMasa.Size = new Size(1716, 90);
             grpMasa.TabIndex = 1;
@@ -119,6 +120,7 @@ namespace FershaOtomasyon.Forms
             cmbMasa.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMasa.FlatStyle = FlatStyle.Flat;
             cmbMasa.Font = new Font("Segoe UI", 11F);
+            cmbMasa.ForeColor = Color.FromArgb(40, 45, 55);
             cmbMasa.FormattingEnabled = true;
             cmbMasa.ItemHeight = 24;
             cmbMasa.Location = new Point(80, 27);
@@ -145,6 +147,7 @@ namespace FershaOtomasyon.Forms
             cmbCalisan.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCalisan.FlatStyle = FlatStyle.Flat;
             cmbCalisan.Font = new Font("Segoe UI", 11F);
+            cmbCalisan.ForeColor = Color.FromArgb(40, 45, 55);
             cmbCalisan.FormattingEnabled = true;
             cmbCalisan.ItemHeight = 24;
             cmbCalisan.Location = new Point(530, 27);
@@ -161,6 +164,7 @@ namespace FershaOtomasyon.Forms
             grpMenu.Controls.Add(lblKategori);
             grpMenu.ForeColor = Color.Gainsboro;
             grpMenu.Location = new Point(12, 170);
+            grpMenu.RoundingInt = 5;
             grpMenu.Name = "grpMenu";
             grpMenu.Size = new Size(850, 750);
             grpMenu.TabIndex = 2;
@@ -184,6 +188,7 @@ namespace FershaOtomasyon.Forms
             cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbKategori.FlatStyle = FlatStyle.Flat;
             cmbKategori.Font = new Font("Segoe UI", 11F);
+            cmbKategori.ForeColor = Color.FromArgb(40, 45, 55);
             cmbKategori.FormattingEnabled = true;
             cmbKategori.ItemHeight = 24;
             cmbKategori.Location = new Point(95, 27);
@@ -219,6 +224,7 @@ namespace FershaOtomasyon.Forms
             grpSiparis.Controls.Add(lblToplam);
             grpSiparis.ForeColor = Color.Gainsboro;
             grpSiparis.Location = new Point(875, 170);
+            grpSiparis.RoundingInt = 5;
             grpSiparis.Name = "grpSiparis";
             grpSiparis.Size = new Size(853, 750);
             grpSiparis.TabIndex = 3;
@@ -251,7 +257,7 @@ namespace FershaOtomasyon.Forms
             lblToplam.Name = "lblToplam";
             lblToplam.Size = new Size(400, 40);
             lblToplam.TabIndex = 1;
-            lblToplam.Text = "Toplam: 0,00 ₺";
+            lblToplam.Text = "Toplam: ₺0,00";
             lblToplam.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // panelIslem
@@ -353,7 +359,7 @@ namespace FershaOtomasyon.Forms
             grpMenu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvMenu).EndInit();
             grpSiparis.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dgvSiparis).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvSiparis).EndInit();
             panelIslem.ResumeLayout(false);
             panelIslem.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)nudAdet).EndInit();

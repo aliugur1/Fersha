@@ -11,6 +11,7 @@ namespace FershaOtomasyon.Forms
     public partial class FrmKasa : Form
     {
         private int _siparisID;
+        private decimal _toplam;
 
         // Parametresiz constructor
         public FrmKasa()
@@ -31,6 +32,7 @@ namespace FershaOtomasyon.Forms
 
             // Modern görünüm
             this.FormBorderStyle = FormBorderStyle.None;
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.DoubleBuffered = true;
         }
 
@@ -45,23 +47,29 @@ namespace FershaOtomasyon.Forms
             dgvDetay.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvDetay.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvDetay.EnableHeadersVisualStyles = false;
+            dgvDetay.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvDetay.RowHeadersVisible = false;
+            dgvDetay.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvDetay.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             // Responsive ayarlar
             dgvDetay.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvDetay.RowTemplate.Height = 35;
 
+            // Liste dolarken seçim olayı _siparisID'yi değiştirir, açılmak istenen siparişi sakla
+            int acilacak = _siparisID;
             AcikHesaplariYukle();
 
-            if (_siparisID > 0)
+            if (acilacak > 0)
             {
-                cmbSiparis.SelectedValue = _siparisID;
+                cmbSiparis.SelectedValue = acilacak;
             }
         }
 
         private void AcikHesaplariYukle()
         {
             string query = @"SELECT s.SiparisID, 
-                            m.MasaKod + ' - ' + CAST(s.SiparisTutar AS NVARCHAR) + ' ₺' AS SiparisBilgi,
+                            m.MasaKod + N' - ₺' + FORMAT(s.SiparisTutar, 'N2', 'tr-TR') AS SiparisBilgi,
                             s.SiparisTutar
                             FROM Siparis s
                             INNER JOIN Masa m ON s.MasaID = m.MasaID
@@ -77,6 +85,16 @@ namespace FershaOtomasyon.Forms
             if (dt.Rows.Count == 0)
             {
                 cmbSiparis.SelectedIndex = -1;
+                _siparisID = 0;
+                _toplam = 0;
+                dgvDetay.DataSource = null;
+                lblToplam.Text = "₺0,00";
+                txtOdenen.Text = "";
+            }
+            else
+            {
+                _siparisID = Convert.ToInt32(cmbSiparis.SelectedValue);
+                SiparisDetayYukle();
             }
         }
 
@@ -145,9 +163,9 @@ namespace FershaOtomasyon.Forms
                 new SqlParameter("@SiparisID", _siparisID)
             });
 
-            decimal toplam = result != null && result != DBNull.Value ? Convert.ToDecimal(result) : 0;
-            lblToplam.Text = $"{toplam:C2}";
-            txtOdenen.Text = toplam.ToString("0.00");
+            _toplam = result != null && result != DBNull.Value ? Convert.ToDecimal(result) : 0;
+            lblToplam.Text = $"{_toplam:C2}";
+            txtOdenen.Text = _toplam.ToString("0.00");
         }
 
         private void btnNakit_Click(object sender, EventArgs e)
@@ -174,13 +192,13 @@ namespace FershaOtomasyon.Forms
             }
 
             decimal odenen;
-            if (!decimal.TryParse(txtOdenen.Text, out odenen) || odenen <= 0)
+            if (!Sayi.Oku(txtOdenen.Text, out odenen) || odenen <= 0)
             {
                 MessageBox.Show("Geçerli bir tutar girin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            decimal toplam = decimal.Parse(lblToplam.Text.Replace("₺", "").Replace(" ", "").Replace(".", ","));
+            decimal toplam = _toplam;
 
             if (odenen < toplam)
             {
@@ -198,36 +216,45 @@ namespace FershaOtomasyon.Forms
 
             if (sonuc == DialogResult.Yes)
             {
-                string queryKontrol = "SELECT OdemeID FROM Odeme WHERE SiparisID = @SiparisID";
-                object odemeVar = Database.ExecuteScalar(queryKontrol, new SqlParameter[] {
-                    new SqlParameter("@SiparisID", _siparisID)
-                });
-
-                if (odemeVar == null)
+                int siparisID = _siparisID;
+                bool tamam = Database.ExecuteTransaction((conn, tr) =>
                 {
-                    Database.ExecuteProcedure("sp_OdemeEkle", new SqlParameter[] {
-                        new SqlParameter("@SiparisID", _siparisID),
-                        new SqlParameter("@OdemeYontem", yontem)
-                    });
-                }
+                    int Calistir(string sql, CommandType tur, params SqlParameter[] p)
+                    {
+                        using (SqlCommand cmd = new SqlCommand(sql, conn, tr) { CommandType = tur })
+                        {
+                            cmd.Parameters.AddRange(p);
+                            return cmd.ExecuteNonQuery();
+                        }
+                    }
 
-                Database.ExecuteProcedure("sp_OdemeTamamla", new SqlParameter[] {
-                    new SqlParameter("@SiparisID", _siparisID)
+                    // Bekleyen ödeme kaydı varsa seçilen yöntem ve güncel tutarla tamamlanır
+                    int bekleyen = Calistir(
+                        @"UPDATE Odeme SET OdemeYontem = @Yontem, OdemeTutar = @Tutar, OdemeZaman = GETDATE()
+                          WHERE SiparisID = @SiparisID", CommandType.Text,
+                        new SqlParameter("@Yontem", yontem),
+                        new SqlParameter("@Tutar", toplam),
+                        new SqlParameter("@SiparisID", siparisID));
+
+                    if (bekleyen == 0)
+                        Calistir("sp_OdemeEkle", CommandType.StoredProcedure,
+                            new SqlParameter("@SiparisID", siparisID),
+                            new SqlParameter("@OdemeYontem", yontem));
+
+                    Calistir("sp_OdemeTamamla", CommandType.StoredProcedure,
+                        new SqlParameter("@SiparisID", siparisID));
+
+                    Calistir("sp_LogKaydet", CommandType.StoredProcedure,
+                        new SqlParameter("@KullaniciID", Oturum.KullaniciID),
+                        new SqlParameter("@IslemTipi", "ODEME_AL"),
+                        new SqlParameter("@IslemDetay", $"Sipariş #{siparisID} - {toplam:C2} - {yontem}"));
                 });
 
-                Database.ExecuteProcedure("sp_LogKaydet", new SqlParameter[] {
-                    new SqlParameter("@KullaniciID", Oturum.KullaniciID),
-                    new SqlParameter("@IslemTipi", "ODEME_AL"),
-                    new SqlParameter("@IslemDetay", $"Sipariş #{_siparisID} - {toplam:C2} - {yontem}")
-                });
+                if (!tamam) return;
 
                 MessageBox.Show($"Ödeme başarıyla alındı!\nPara Üstü: {paraUstu:C2}", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                _siparisID = 0;
                 AcikHesaplariYukle();
-                dgvDetay.DataSource = null;
-                lblToplam.Text = "0,00 ₺";
-                txtOdenen.Text = "";
             }
         }
 

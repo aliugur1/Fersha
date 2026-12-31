@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menümüz - Restoran</title>
+    <title>Menümüz - Fersha Restoran</title>
     <style>
         * {
             margin: 0;
@@ -300,18 +300,21 @@
     </button>
 
     <script>
-        const API_URL = 'https://localhost:7083/api';
+        const API_URL = '/api';
         let allMenuData = {};
         let currentCategory = 'all';
 
         // Kategori ikonları
         const categoryIcons = {
             'Ana Yemek': '🍖',
-            'Corbalar': '🍲',
+            'Çorbalar': '🍲',
             'Salatalar': '🥗',
-            'Tatlilar': '🍰',
-            'Icecekler': '🥤'
+            'Tatlılar': '🍰',
+            'İçecekler': '🥤'
         };
+
+        // Panelden girilen adlar sayfaya HTML olarak karışmasın
+        const kacis = metin => String(metin).replace(/[&<>"']/g, k => `&#${k.charCodeAt(0)};`);
 
         // Sayfa yüklendiğinde menüyü getir
         window.addEventListener('DOMContentLoaded', loadMenu);
@@ -343,7 +346,7 @@
 
             // Tümünü göster butonu
             let buttonsHTML = `
-                    <button class="category-btn active" onclick="filterCategory('all')">
+                    <button class="category-btn active" data-kategori="all">
                         🌟 Tümü
                     </button>
                 `;
@@ -352,23 +355,26 @@
             for (const kategori in allMenuData) {
                 const icon = categoryIcons[kategori] || '🍴';
                 buttonsHTML += `
-                        <button class="category-btn" onclick="filterCategory('${kategori}')">
-                            ${icon} ${kategori}
+                        <button class="category-btn" data-kategori="${kacis(kategori)}">
+                            ${icon} ${kacis(kategori)}
                         </button>
                     `;
             }
 
             nav.innerHTML = buttonsHTML;
+            nav.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => filterCategory(btn.dataset.kategori, btn));
+            });
         }
 
-        function filterCategory(category) {
+        function filterCategory(category, dugme) {
             currentCategory = category;
 
             // Aktif butonu güncelle
             document.querySelectorAll('.category-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
-            event.target.classList.add('active');
+            dugme.classList.add('active');
 
             displayMenu(category);
         }
@@ -404,7 +410,7 @@
                     <div class="menu-section">
                         <h2 class="category-title">
                             <span class="category-icon">${icon}</span>
-                            ${kategoriAd}
+                            ${kacis(kategoriAd)}
                         </h2>
                         <div class="menu-grid">
                 `;
@@ -412,8 +418,8 @@
             urunler.forEach(urun => {
                 html += `
                         <div class="menu-item">
-                            <span class="item-name">${urun.ad}</span>
-                            <span class="item-price">${urun.fiyat.toFixed(2)} ₺</span>
+                            <span class="item-name">${kacis(urun.ad)}</span>
+                            <span class="item-price">₺${urun.fiyat.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</span>
                         </div>
                     `;
             });

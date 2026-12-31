@@ -1,0 +1,13 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Derleme çıktıları
+bin/
+obj/
+publish/
+
+# Yerel ayarlar
+appsettings.Local.json
+.env

@@ -49,6 +49,10 @@ namespace FershaOtomasyon.Forms
             dgvListe.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvListe.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvListe.EnableHeadersVisualStyles = false;
+            dgvListe.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvListe.RowHeadersVisible = false;
+            dgvListe.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvListe.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             // Admin kontrolü
             if (!Oturum.AdminMi)
@@ -104,8 +108,11 @@ namespace FershaOtomasyon.Forms
                 return;
             }
 
-            decimal maas = 0;
-            decimal.TryParse(txtCalisanMaas.Text, out maas);
+            if (!Sayi.OkuYaDaSifir(txtCalisanMaas.Text, out decimal maas))
+            {
+                MessageBox.Show("Geçerli bir maaş girin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             if (_seciliID == 0)
             {
@@ -159,7 +166,7 @@ namespace FershaOtomasyon.Forms
         private void KullanicilariYukle()
         {
             _aktifTablo = "Kullanici";
-            string query = @"SELECT k.KullaniciID, k.KullaniciAdi, k.Rol, k.Durum,
+            string query = @"SELECT k.KullaniciID, k.CalisanID, k.KullaniciAdi, k.Rol, k.Durum,
                             c.CalisanAd + ' ' + c.CalisanSoyad AS Calisan,
                             k.SonGiris
                             FROM Kullanici k
@@ -172,6 +179,7 @@ namespace FershaOtomasyon.Forms
             if (dgvListe.Columns.Count > 0)
             {
                 dgvListe.Columns["KullaniciID"].Visible = false;
+                dgvListe.Columns["CalisanID"].Visible = false;
                 dgvListe.Columns["KullaniciAdi"].HeaderText = "Kullanıcı Adı";
                 dgvListe.Columns["KullaniciAdi"].Width = 120;
                 dgvListe.Columns["Rol"].Width = 80;
@@ -183,7 +191,7 @@ namespace FershaOtomasyon.Forms
             }
 
             // Çalışan listesini yükle
-            string queryCalisanlar = "SELECT CalisanID, CalisanAd + ' ' + CalisanSoyad AS AdSoyad FROM Calisan WHERE CalisanDurum = 'AKTIF'";
+            string queryCalisanlar = "SELECT CalisanID, CalisanAd + ' ' + CalisanSoyad AS AdSoyad FROM Calisan WHERE CalisanDurum <> 'AYRILDI' OR CalisanID IN (SELECT CalisanID FROM Kullanici)";
             DataTable dtCalisanlar = Database.ExecuteQuery(queryCalisanlar);
             DataRow dr = dtCalisanlar.NewRow();
             dr["CalisanID"] = DBNull.Value;
@@ -227,7 +235,7 @@ namespace FershaOtomasyon.Forms
 
                 int sonuc = Database.ExecuteNonQuery(query, new SqlParameter[] {
                     new SqlParameter("@KullaniciAdi", txtKullaniciAdi.Text.Trim()),
-                    new SqlParameter("@Sifre", txtKullaniciSifre.Text),
+                    new SqlParameter("@Sifre", Sifre.Ozetle(txtKullaniciSifre.Text)),
                     new SqlParameter("@Rol", cmbKullaniciRol.Text),
                     new SqlParameter("@CalisanID", calisanID ?? (object)DBNull.Value),
                     new SqlParameter("@Durum", cmbKullaniciDurum.Text)
@@ -251,7 +259,7 @@ namespace FershaOtomasyon.Forms
                              WHERE KullaniciID = @ID";
                     parameters = new SqlParameter[] {
                         new SqlParameter("@KullaniciAdi", txtKullaniciAdi.Text.Trim()),
-                        new SqlParameter("@Sifre", txtKullaniciSifre.Text),
+                        new SqlParameter("@Sifre", Sifre.Ozetle(txtKullaniciSifre.Text)),
                         new SqlParameter("@Rol", cmbKullaniciRol.Text),
                         new SqlParameter("@CalisanID", calisanID ?? (object)DBNull.Value),
                         new SqlParameter("@Durum", cmbKullaniciDurum.Text),
@@ -470,10 +478,13 @@ namespace FershaOtomasyon.Forms
                 return;
             }
 
-            decimal miktar = 0, minMiktar = 0, fiyat = 0;
-            decimal.TryParse(txtStokMiktar.Text, out miktar);
-            decimal.TryParse(txtStokMin.Text, out minMiktar);
-            decimal.TryParse(txtStokFiyat.Text, out fiyat);
+            if (!Sayi.OkuYaDaSifir(txtStokMiktar.Text, out decimal miktar)
+                | !Sayi.OkuYaDaSifir(txtStokMin.Text, out decimal minMiktar)
+                | !Sayi.OkuYaDaSifir(txtStokFiyat.Text, out decimal fiyat))
+            {
+                MessageBox.Show("Miktar ve fiyat için geçerli sayılar girin!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             if (_seciliID == 0)
             {
@@ -540,6 +551,9 @@ namespace FershaOtomasyon.Forms
                         _seciliID = Convert.ToInt32(row.Cells["KullaniciID"].Value);
                         txtKullaniciAdi.Text = row.Cells["KullaniciAdi"].Value.ToString();
                         txtKullaniciSifre.Text = "";
+                        cmbKullaniciCalisan.SelectedIndex = 0;
+                        if (row.Cells["CalisanID"].Value is int calisanID)
+                            cmbKullaniciCalisan.SelectedValue = calisanID;
                         cmbKullaniciRol.Text = row.Cells["Rol"].Value.ToString();
                         cmbKullaniciDurum.Text = row.Cells["Durum"].Value.ToString();
                         break;
@@ -577,6 +591,12 @@ namespace FershaOtomasyon.Forms
                 return;
             }
 
+            if (_aktifTablo == "Kullanici" && _seciliID == Oturum.KullaniciID)
+            {
+                MessageBox.Show("Açık olan kendi hesabınızı silemezsiniz!", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             DialogResult sonuc = MessageBox.Show(
                 "Bu kaydı silmek istediğinize emin misiniz?",
                 "Silme Onayı",
@@ -587,29 +607,23 @@ namespace FershaOtomasyon.Forms
             if (sonuc == DialogResult.Yes)
             {
                 string query = "";
-                string idColumn = "";
 
                 switch (_aktifTablo)
                 {
                     case "Calisan":
                         query = "DELETE FROM Calisan WHERE CalisanID = @ID";
-                        idColumn = "CalisanID";
                         break;
                     case "Kullanici":
                         query = "DELETE FROM Kullanici WHERE KullaniciID = @ID";
-                        idColumn = "KullaniciID";
                         break;
                     case "Masa":
                         query = "DELETE FROM Masa WHERE MasaID = @ID";
-                        idColumn = "MasaID";
                         break;
                     case "Kategori":
                         query = "DELETE FROM Kategori WHERE KategoriID = @ID";
-                        idColumn = "KategoriID";
                         break;
                     case "Stok":
                         query = "DELETE FROM Stok WHERE StokID = @ID";
-                        idColumn = "StokID";
                         break;
                 }
 
@@ -654,6 +668,7 @@ namespace FershaOtomasyon.Forms
             txtKullaniciAdi.Text = "";
             txtKullaniciSifre.Text = "";
             cmbKullaniciRol.SelectedIndex = 0;
+            if (cmbKullaniciCalisan.Items.Count > 0) cmbKullaniciCalisan.SelectedIndex = 0;
             cmbKullaniciDurum.SelectedIndex = 0;
 
             // Masa

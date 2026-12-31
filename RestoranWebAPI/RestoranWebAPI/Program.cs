@@ -1,33 +1,34 @@
-using Microsoft.AspNetCore.Builder;
+﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// CORS ayar� (web sayfas�ndan eri�im i�in)
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAll", policy =>
-    {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
-    });
-});
-
 var app = builder.Build();
 
-app.UseCors("AllowAll");
 app.UseStaticFiles();
 
-// Veritaban� ba�lant� string'i
-string connectionString = "Server=.\\SQLEXPRESS;Database=FERSHA;Trusted_Connection=True;TrustServerCertificate=True;";
+// Bağlantı cümlesi: önce FERSHA_DB ortam değişkeni, yoksa appsettings.json
+string connectionString = Environment.GetEnvironmentVariable("FERSHA_DB") is { Length: > 0 } ozel
+    ? ozel
+    : builder.Configuration.GetConnectionString("Fersha")
+        ?? throw new InvalidOperationException("ConnectionStrings:Fersha ayarı bulunamadı.");
+
+// "0555 000 01 01" ve "+90 555 000 01 01" gibi yazımları veritabanındaki 11 haneli biçime çevirir
+static string? TelefonDuzelt(string? telefon)
+{
+    string rakamlar = new string((telefon ?? "").Where(char.IsAsciiDigit).ToArray());
+    if (rakamlar.Length == 12 && rakamlar.StartsWith("90")) rakamlar = rakamlar[2..];
+    if (rakamlar.Length == 10) rakamlar = "0" + rakamlar;
+    return rakamlar.Length == 11 && rakamlar[0] == '0' ? rakamlar : null;
+}
 
 // ==================== API ENDPOINTS ====================
 
-// M�sait masalar� getir
+// Müsait masaları getir
 app.MapGet("/api/masalar", () =>
 {
     var masalar = new List<object>();
@@ -52,25 +53,37 @@ app.MapGet("/api/masalar", () =>
     return Results.Ok(masalar);
 });
 
-// Belirli tarihte m�sait masalar� getir
-app.MapGet("/api/masalar/musait/{tarih}", (string tarih) =>
+// Seçilen gün, saat ve kişi sayısına uygun masaları getir
+app.MapGet("/api/masalar/musait/{tarih}", (string tarih, string? saat, int? kisi) =>
 {
+    if (!DateTime.TryParseExact($"{tarih} {saat ?? "00:00"}", "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out DateTime baslangic))
+        return Results.BadRequest(new { success = false, message = "Geçersiz tarih veya saat" });
+
+    // Saat verilmezse bütün güne, verilirse iki saatlik aralığa bakılır
+    DateTime bitis = saat == null ? baslangic.AddDays(1) : baslangic.AddHours(2);
+
     var masalar = new List<object>();
     using (SqlConnection conn = new SqlConnection(connectionString))
     {
         conn.Open();
+        // Masanın şu anki durumu yalnızca hemen başlayacak rezervasyonlarda önemlidir
         string query = @"SELECT m.MasaID, m.MasaKod, m.MasaKapasite 
                         FROM Masa m
-                        WHERE m.MasaDurum = 'UYGUN'
-                        AND m.MasaID NOT IN (
-                            SELECT r.MasaID FROM Rezervasyon r 
-                            WHERE CAST(r.RezervasyonBaslangic AS DATE) = @Tarih
+                        WHERE m.MasaKapasite >= @Kisi
+                        AND (@Baslangic >= DATEADD(HOUR, 2, GETDATE()) OR m.MasaDurum = 'UYGUN')
+                        AND NOT EXISTS (
+                            SELECT 1 FROM Rezervasyon r 
+                            WHERE r.MasaID = m.MasaID
                             AND r.RezervasyonDurum IN ('BEKLIYOR', 'ONAYLI')
+                            AND r.RezervasyonBaslangic < @Bitis AND r.RezervasyonBitis > @Baslangic
                         )
-                        ORDER BY m.MasaKod";
+                        ORDER BY m.MasaKapasite, m.MasaKod";
         using (SqlCommand cmd = new SqlCommand(query, conn))
         {
-            cmd.Parameters.AddWithValue("@Tarih", tarih);
+            cmd.Parameters.AddWithValue("@Kisi", kisi ?? 1);
+            cmd.Parameters.AddWithValue("@Baslangic", baslangic);
+            cmd.Parameters.AddWithValue("@Bitis", bitis);
             using (SqlDataReader reader = cmd.ExecuteReader())
             {
                 while (reader.Read())
@@ -88,76 +101,100 @@ app.MapGet("/api/masalar/musait/{tarih}", (string tarih) =>
     return Results.Ok(masalar);
 });
 
-// Yeni rezervasyon olu�tur
-app.MapPost("/api/rezervasyon", async (HttpContext context) =>
+// Yeni rezervasyon oluştur
+app.MapPost("/api/rezervasyon", (RezervasyonModel form, ILogger<Program> log) =>
 {
-    var form = await context.Request.ReadFromJsonAsync<RezervasyonModel>();
-    if (form == null)
-        return Results.BadRequest(new { success = false, message = "Ge�ersiz veri" });
+    IResult Hata(string mesaj) => Results.BadRequest(new { success = false, message = mesaj });
+
+    string ad = (form.Ad ?? "").Trim(), soyad = (form.Soyad ?? "").Trim();
+    string? telefon = TelefonDuzelt(form.Telefon);
+    string? email = string.IsNullOrWhiteSpace(form.Email) ? null : form.Email.Trim();
+    string? not = string.IsNullOrWhiteSpace(form.Not) ? null : form.Not.Trim();
+
+    if (ad.Length is 0 or > 30 || soyad.Length is 0 or > 30) return Hata("Ad ve soyad 1 ile 30 karakter arasında olmalı.");
+    if (telefon == null) return Hata("Telefon numarasını 05XX XXX XX XX biçiminde yazın.");
+    if (email?.Length > 50) return Hata("E-posta en fazla 50 karakter olabilir.");
+    if (not?.Length > 200) return Hata("Not en fazla 200 karakter olabilir.");
+    if (form.KisiSayisi < 1) return Hata("Kişi sayısı en az 1 olmalı.");
+    if (!DateTime.TryParseExact($"{form.Tarih} {form.Saat}", "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture,
+            DateTimeStyles.None, out DateTime baslangic))
+        return Hata("Geçersiz tarih veya saat.");
+    if (baslangic <= DateTime.Now) return Hata("Geçmiş bir saat için rezervasyon yapılamaz.");
+    DateTime bitis = baslangic.AddHours(2); // Varsayılan 2 saat
 
     try
     {
         using (SqlConnection conn = new SqlConnection(connectionString))
         {
             conn.Open();
-
-            // �nce m��teriyi ekle veya bul
-            int musteriID = 0;
-
-            // Telefon ile m��teri ara
-            string queryMusteri = "SELECT MusteriID FROM Musteri WHERE MusteriTelefon = @Telefon";
-            using (SqlCommand cmdMusteri = new SqlCommand(queryMusteri, conn))
+            using (SqlTransaction tr = conn.BeginTransaction())
             {
-                cmdMusteri.Parameters.AddWithValue("@Telefon", form.Telefon ?? "");
-                var result = cmdMusteri.ExecuteScalar();
-                if (result != null)
+                // Masa hâlâ boş mu? Kilit, aynı anda gelen ikinci isteği bekletir
+                using (SqlCommand cmd = new SqlCommand(
+                    @"SELECT CASE
+                        WHEN NOT EXISTS (SELECT 1 FROM Masa WITH (UPDLOCK, HOLDLOCK) WHERE MasaID = @MasaID AND MasaKapasite >= @Kisi) THEN 1
+                        WHEN EXISTS (SELECT 1 FROM Rezervasyon WITH (UPDLOCK, HOLDLOCK)
+                                     WHERE MasaID = @MasaID AND RezervasyonDurum IN ('BEKLIYOR', 'ONAYLI')
+                                     AND RezervasyonBaslangic < @Bitis AND RezervasyonBitis > @Baslangic) THEN 2
+                        ELSE 0 END", conn, tr))
                 {
-                    musteriID = Convert.ToInt32(result);
+                    cmd.Parameters.AddWithValue("@MasaID", form.MasaID);
+                    cmd.Parameters.AddWithValue("@Kisi", form.KisiSayisi);
+                    cmd.Parameters.AddWithValue("@Baslangic", baslangic);
+                    cmd.Parameters.AddWithValue("@Bitis", bitis);
+                    int durum = (int)cmd.ExecuteScalar();
+                    if (durum == 1) return Hata("Seçilen masa bu kişi sayısı için uygun değil.");
+                    if (durum == 2) return Hata("Bu masa az önce doldu, lütfen başka bir masa seçin.");
                 }
-            }
 
-            // M��teri yoksa ekle
-            if (musteriID == 0)
-            {
-                string insertMusteri = @"INSERT INTO Musteri (MusteriAd, MusteriSoyad, MusteriTelefon, Musterimail) 
-                                        OUTPUT INSERTED.MusteriID 
-                                        VALUES (@Ad, @Soyad, @Telefon, @Mail)";
-                using (SqlCommand cmdInsert = new SqlCommand(insertMusteri, conn))
+                // Telefon ile müşteriyi bul, yoksa ekle
+                int musteriID;
+                using (SqlCommand cmd = new SqlCommand("SELECT MusteriID FROM Musteri WHERE MusteriTelefon = @Telefon", conn, tr))
                 {
-                    cmdInsert.Parameters.AddWithValue("@Ad", form.Ad);
-                    cmdInsert.Parameters.AddWithValue("@Soyad", form.Soyad);
-                    cmdInsert.Parameters.AddWithValue("@Telefon", form.Telefon ?? (object)DBNull.Value);
-                    cmdInsert.Parameters.AddWithValue("@Mail", form.Email ?? (object)DBNull.Value);
-                    musteriID = (int)cmdInsert.ExecuteScalar();
+                    cmd.Parameters.AddWithValue("@Telefon", telefon);
+                    musteriID = (int?)cmd.ExecuteScalar() ?? 0;
                 }
-            }
 
-            // Rezervasyon ekle
-            string insertRezervasyon = @"INSERT INTO Rezervasyon 
-                                        (MusteriID, MasaID, RezervasyonBaslangic, RezervasyonBitis, RezervasyonKisiSayisi, RezervasyonDurum, RezervasyonNot)
-                                        OUTPUT INSERTED.RezervasyonID
-                                        VALUES (@MusteriID, @MasaID, @Baslangic, @Bitis, @KisiSayisi, 'BEKLIYOR', @Not)";
-            using (SqlCommand cmdRez = new SqlCommand(insertRezervasyon, conn))
-            {
-                DateTime baslangic = DateTime.Parse(form.Tarih + " " + form.Saat);
-                DateTime bitis = baslangic.AddHours(2); // Varsay�lan 2 saat
+                if (musteriID == 0)
+                {
+                    using (SqlCommand cmd = new SqlCommand(
+                        @"INSERT INTO Musteri (MusteriAd, MusteriSoyad, MusteriTelefon, MusteriMail) 
+                          OUTPUT INSERTED.MusteriID 
+                          VALUES (@Ad, @Soyad, @Telefon, @Mail)", conn, tr))
+                    {
+                        cmd.Parameters.AddWithValue("@Ad", ad);
+                        cmd.Parameters.AddWithValue("@Soyad", soyad);
+                        cmd.Parameters.AddWithValue("@Telefon", telefon);
+                        cmd.Parameters.AddWithValue("@Mail", email ?? (object)DBNull.Value);
+                        musteriID = (int)cmd.ExecuteScalar();
+                    }
+                }
 
-                cmdRez.Parameters.AddWithValue("@MusteriID", musteriID);
-                cmdRez.Parameters.AddWithValue("@MasaID", form.MasaID);
-                cmdRez.Parameters.AddWithValue("@Baslangic", baslangic);
-                cmdRez.Parameters.AddWithValue("@Bitis", bitis);
-                cmdRez.Parameters.AddWithValue("@KisiSayisi", form.KisiSayisi);
-                cmdRez.Parameters.AddWithValue("@Not", form.Not ?? (object)DBNull.Value);
+                // Rezervasyon ekle
+                using (SqlCommand cmd = new SqlCommand(
+                    @"INSERT INTO Rezervasyon 
+                      (MusteriID, MasaID, RezervasyonBaslangic, RezervasyonBitis, RezervasyonKisiSayisi, RezervasyonDurum, RezervasyonNot)
+                      OUTPUT INSERTED.RezervasyonID
+                      VALUES (@MusteriID, @MasaID, @Baslangic, @Bitis, @KisiSayisi, 'BEKLIYOR', @Not)", conn, tr))
+                {
+                    cmd.Parameters.AddWithValue("@MusteriID", musteriID);
+                    cmd.Parameters.AddWithValue("@MasaID", form.MasaID);
+                    cmd.Parameters.AddWithValue("@Baslangic", baslangic);
+                    cmd.Parameters.AddWithValue("@Bitis", bitis);
+                    cmd.Parameters.AddWithValue("@KisiSayisi", form.KisiSayisi);
+                    cmd.Parameters.AddWithValue("@Not", not ?? (object)DBNull.Value);
 
-                int rezID = (int)cmdRez.ExecuteScalar();
-
-                return Results.Ok(new { success = true, message = "Rezervasyonunuz al�nd�!", rezervasyonID = rezID });
+                    int rezID = (int)cmd.ExecuteScalar();
+                    tr.Commit();
+                    return Results.Ok(new { success = true, message = "Rezervasyonunuz alındı!", rezervasyonID = rezID });
+                }
             }
         }
     }
-    catch (Exception ex)
+    catch (SqlException ex)
     {
-        return Results.BadRequest(new { success = false, message = "Hata: " + ex.Message });
+        log.LogError(ex, "Rezervasyon kaydedilemedi");
+        return Results.Json(new { success = false, message = "Rezervasyon kaydedilemedi, lütfen tekrar deneyin." }, statusCode: 500);
     }
 });
 
@@ -178,7 +215,7 @@ app.MapGet("/api/rezervasyon/sorgula/{telefon}", (string telefon) =>
                         ORDER BY r.RezervasyonBaslangic";
         using (SqlCommand cmd = new SqlCommand(query, conn))
         {
-            cmd.Parameters.AddWithValue("@Telefon", telefon);
+            cmd.Parameters.AddWithValue("@Telefon", TelefonDuzelt(telefon) ?? "");
             using (SqlDataReader reader = cmd.ExecuteReader())
             {
                 while (reader.Read())
@@ -198,32 +235,37 @@ app.MapGet("/api/rezervasyon/sorgula/{telefon}", (string telefon) =>
     return Results.Ok(rezervasyonlar);
 });
 
-// Rezervasyon iptal
-app.MapDelete("/api/rezervasyon/{id}", (int id) =>
+// Rezervasyon iptal: numara tahmin edilerek başkasınınki silinmesin diye telefon da eşleşmeli
+app.MapDelete("/api/rezervasyon/{id}", (int id, string? telefon, ILogger<Program> log) =>
 {
     try
     {
         using (SqlConnection conn = new SqlConnection(connectionString))
         {
             conn.Open();
-            string query = "UPDATE Rezervasyon SET RezervasyonDurum = 'IPTAL' WHERE RezervasyonID = @ID";
+            string query = @"UPDATE r SET RezervasyonDurum = 'IPTAL'
+                            FROM Rezervasyon r
+                            INNER JOIN Musteri m ON r.MusteriID = m.MusteriID
+                            WHERE r.RezervasyonID = @ID AND m.MusteriTelefon = @Telefon
+                            AND r.RezervasyonDurum <> 'IPTAL' AND r.RezervasyonBaslangic >= GETDATE()";
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@ID", id);
-                int affected = cmd.ExecuteNonQuery();
-                if (affected > 0)
-                    return Results.Ok(new { success = true, message = "Rezervasyon iptal edildi" });
-                else
-                    return Results.NotFound(new { success = false, message = "Rezervasyon bulunamad�" });
+                cmd.Parameters.AddWithValue("@Telefon", TelefonDuzelt(telefon) ?? "");
+                return cmd.ExecuteNonQuery() > 0
+                    ? Results.Ok(new { success = true, message = "Rezervasyon iptal edildi" })
+                    : Results.NotFound(new { success = false, message = "Rezervasyon bulunamadı" });
             }
         }
     }
-    catch (Exception ex)
+    catch (SqlException ex)
     {
-        return Results.BadRequest(new { success = false, message = ex.Message });
+        log.LogError(ex, "Rezervasyon iptal edilemedi");
+        return Results.Json(new { success = false, message = "Rezervasyon iptal edilemedi, lütfen tekrar deneyin." }, statusCode: 500);
     }
 });
-// T�m men�y� kategorilere g�re getir
+
+// Tüm menüyü kategorilere göre getir
 app.MapGet("/api/menu", () =>
 {
     var menu = new Dictionary<string, List<object>>();
@@ -245,7 +287,7 @@ app.MapGet("/api/menu", () =>
             }
         }
 
-        // Her kategori i�in �r�nleri al
+        // Her kategori için ürünleri al
         foreach (var kategori in kategoriler)
         {
             var urunler = new List<object>();
@@ -280,7 +322,7 @@ app.MapGet("/api/menu", () =>
     return Results.Ok(menu);
 });
 
-// Kategoriye g�re men�y� getir
+// Kategoriye göre menüyü getir
 app.MapGet("/api/menu/kategori/{kategoriId}", (int kategoriId) =>
 {
     var urunler = new List<object>();
@@ -318,11 +360,11 @@ app.MapGet("/", () => Results.Redirect("/menu.html"));
 
 app.Run();
 
-// Model s�n�f�
+// Model sınıfı
 public class RezervasyonModel
 {
-    public string Ad { get; set; } = "";
-    public string Soyad { get; set; } = "";
+    public string? Ad { get; set; } = "";
+    public string? Soyad { get; set; } = "";
     public string? Telefon { get; set; }
     public string? Email { get; set; }
     public int MasaID { get; set; }

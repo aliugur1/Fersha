@@ -93,6 +93,7 @@ namespace FershaOtomasyon.Forms
             grpListe.Controls.Add(lblFiltre);
             grpListe.ForeColor = Color.Gainsboro;
             grpListe.Location = new Point(12, 70);
+            grpListe.RoundingInt = 5;
             grpListe.Name = "grpListe";
             grpListe.Size = new Size(1080, 850);
             grpListe.TabIndex = 1;
@@ -116,6 +117,7 @@ namespace FershaOtomasyon.Forms
             cmbFiltreKategori.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbFiltreKategori.FlatStyle = FlatStyle.Flat;
             cmbFiltreKategori.Font = new Font("Segoe UI", 11F);
+            cmbFiltreKategori.ForeColor = Color.FromArgb(40, 45, 55);
             cmbFiltreKategori.FormattingEnabled = true;
             cmbFiltreKategori.ItemHeight = 24;
             cmbFiltreKategori.Location = new Point(90, 27);
@@ -159,6 +161,7 @@ namespace FershaOtomasyon.Forms
             grpDetay.Controls.Add(lblKategori);
             grpDetay.ForeColor = Color.Gainsboro;
             grpDetay.Location = new Point(1105, 70);
+            grpDetay.RoundingInt = 5;
             grpDetay.Name = "grpDetay";
             grpDetay.Size = new Size(623, 850);
             grpDetay.TabIndex = 2;
@@ -182,6 +185,7 @@ namespace FershaOtomasyon.Forms
             cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbKategori.FlatStyle = FlatStyle.Flat;
             cmbKategori.Font = new Font("Segoe UI", 11F);
+            cmbKategori.ForeColor = Color.FromArgb(40, 45, 55);
             cmbKategori.FormattingEnabled = true;
             cmbKategori.ItemHeight = 24;
             cmbKategori.Location = new Point(20, 70);
@@ -286,6 +290,7 @@ namespace FershaOtomasyon.Forms
             cmbStok.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStok.FlatStyle = FlatStyle.Flat;
             cmbStok.Font = new Font("Segoe UI", 11F);
+            cmbStok.ForeColor = Color.FromArgb(40, 45, 55);
             cmbStok.FormattingEnabled = true;
             cmbStok.ItemHeight = 24;
             cmbStok.Items.AddRange(new object[] { "VAR", "YOK" });

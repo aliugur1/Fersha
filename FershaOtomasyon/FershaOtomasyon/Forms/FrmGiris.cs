@@ -51,7 +51,7 @@ namespace FershaOtomasyon.Forms
         private void btnGiris_Click(object sender, EventArgs e)
         {
             string kullaniciAdi = txtKullaniciAdi.Text.Trim();
-            string sifre = txtSifre.Text.Trim();
+            string sifre = txtSifre.Text;
 
             if (string.IsNullOrEmpty(kullaniciAdi) || string.IsNullOrEmpty(sifre))
             {
@@ -64,23 +64,44 @@ namespace FershaOtomasyon.Forms
                 return;
             }
 
-            SqlParameter[] parameters =
-            {
-                new SqlParameter("@KullaniciAdi", kullaniciAdi),
-                new SqlParameter("@Sifre", sifre)
-            };
+            DataTable dt = Database.ExecuteQuery(
+                @"SELECT k.KullaniciID, k.KullaniciAdi, k.Sifre, k.Rol, k.CalisanID, c.CalisanAd, c.CalisanSoyad
+                  FROM Kullanici k
+                  LEFT JOIN Calisan c ON k.CalisanID = c.CalisanID
+                  WHERE k.KullaniciAdi = @KullaniciAdi AND k.Durum = 'AKTIF'",
+                new SqlParameter[] { new SqlParameter("@KullaniciAdi", kullaniciAdi) });
 
-            DataTable dt = Database.ExecuteProcedure("sp_KullaniciGiris", parameters);
+            // Bağlantı hatası zaten gösterildi, "şifre hatalı" deme
+            if (!Database.SonIslemBasarili) return;
 
-            if (dt.Rows.Count > 0 && dt.Rows[0]["KullaniciID"] != DBNull.Value)
+            if (dt.Rows.Count > 0 && Sifre.Dogrula(sifre, dt.Rows[0]["Sifre"].ToString()))
             {
-                Oturum.KullaniciID = Convert.ToInt32(dt.Rows[0]["KullaniciID"]);
-                Oturum.KullaniciAdi = dt.Rows[0]["KullaniciAdi"].ToString();
-                Oturum.Rol = dt.Rows[0]["Rol"].ToString();
-                Oturum.CalisanAd = dt.Rows[0]["CalisanAd"]?.ToString() ?? "";
-                Oturum.CalisanSoyad = dt.Rows[0]["CalisanSoyad"]?.ToString() ?? "";
+                DataRow kullanici = dt.Rows[0];
+                Oturum.KullaniciID = Convert.ToInt32(kullanici["KullaniciID"]);
+                Oturum.CalisanID = kullanici["CalisanID"] != DBNull.Value ? Convert.ToInt32(kullanici["CalisanID"]) : 0;
+                Oturum.KullaniciAdi = kullanici["KullaniciAdi"].ToString();
+                Oturum.Rol = kullanici["Rol"].ToString();
+                Oturum.CalisanAd = kullanici["CalisanAd"].ToString();
+                Oturum.CalisanSoyad = kullanici["CalisanSoyad"].ToString();
+
+                string kayitli = kullanici["Sifre"].ToString();
+                Database.ExecuteNonQuery(
+                    "UPDATE Kullanici SET SonGiris = GETDATE(), Sifre = @Sifre WHERE KullaniciID = @ID",
+                    new SqlParameter[] {
+                        new SqlParameter("@Sifre", Sifre.OzetMi(kayitli) ? kayitli : Sifre.Ozetle(sifre)),
+                        new SqlParameter("@ID", Oturum.KullaniciID)
+                    });
 
                 FrmAnaSayfa frmAnaSayfa = new FrmAnaSayfa();
+                // Ana sayfa kapanınca giriş ekranına dönülür, program arka planda açık kalmaz
+                frmAnaSayfa.FormClosed += (s, args) =>
+                {
+                    Oturum.Temizle();
+                    txtKullaniciAdi.Text = "";
+                    txtSifre.Text = "";
+                    this.Show();
+                    txtKullaniciAdi.Focus();
+                };
                 frmAnaSayfa.Show();
                 this.Hide();
             }
@@ -107,7 +128,8 @@ namespace FershaOtomasyon.Forms
         {
             if (e.KeyCode == Keys.Enter)
             {
-                if (sender == txtKullaniciAdi)
+                // sender, kutunun içindeki asıl metin alanıdır; bu yüzden şifrenin doluluğuna bakılır
+                if (string.IsNullOrEmpty(txtSifre.Text))
                     txtSifre.Focus();
                 else
                     btnGiris_Click(sender, e);

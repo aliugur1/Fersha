@@ -46,6 +46,10 @@ namespace FershaOtomasyon.Forms
             dgvRapor.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvRapor.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvRapor.EnableHeadersVisualStyles = false;
+            dgvRapor.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvRapor.RowHeadersVisible = false;
+            dgvRapor.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvRapor.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             // Varsayılan tarih aralığı (bu ay)
             dtpBaslangic.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);

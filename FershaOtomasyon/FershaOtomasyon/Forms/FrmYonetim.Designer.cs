@@ -251,8 +251,9 @@ namespace FershaOtomasyon.Forms
             panelCalisan.Controls.Add(lblCalisanAd);
             panelCalisan.ForeColor = Color.Gainsboro;
             panelCalisan.Location = new Point(1105, 130);
+            panelCalisan.RoundingInt = 5;
             panelCalisan.Name = "panelCalisan";
-            panelCalisan.Size = new Size(623, 330);
+            panelCalisan.Size = new Size(623, 380);
             panelCalisan.TabIndex = 3;
             panelCalisan.TabStop = false;
             panelCalisan.Text = "Çalışan Bilgileri";
@@ -352,6 +353,7 @@ namespace FershaOtomasyon.Forms
             cmbCalisanGorev.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCalisanGorev.FlatStyle = FlatStyle.Flat;
             cmbCalisanGorev.Font = new Font("Segoe UI", 11F);
+            cmbCalisanGorev.ForeColor = Color.FromArgb(40, 45, 55);
             cmbCalisanGorev.FormattingEnabled = true;
             cmbCalisanGorev.ItemHeight = 24;
             cmbCalisanGorev.Items.AddRange(new object[] { "GARSON", "ASCI", "KASIYER", "SEF" });
@@ -403,6 +405,7 @@ namespace FershaOtomasyon.Forms
             cmbCalisanDurum.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCalisanDurum.FlatStyle = FlatStyle.Flat;
             cmbCalisanDurum.Font = new Font("Segoe UI", 11F);
+            cmbCalisanDurum.ForeColor = Color.FromArgb(40, 45, 55);
             cmbCalisanDurum.FormattingEnabled = true;
             cmbCalisanDurum.ItemHeight = 24;
             cmbCalisanDurum.Items.AddRange(new object[] { "AKTIF", "IZINLI", "AYRILDI" });
@@ -428,21 +431,11 @@ namespace FershaOtomasyon.Forms
             // 
             panelKullanici.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelKullanici.BackColor = Color.Transparent;
-            panelKullanici.Controls.Add(btnKullaniciKaydet);
-            panelKullanici.Controls.Add(cmbKullaniciCalisan);
-            panelKullanici.Controls.Add(lblKullaniciCalisan);
-            panelKullanici.Controls.Add(cmbKullaniciDurum);
-            panelKullanici.Controls.Add(lblKullaniciDurum);
-            panelKullanici.Controls.Add(cmbKullaniciRol);
-            panelKullanici.Controls.Add(lblKullaniciRol);
-            panelKullanici.Controls.Add(txtKullaniciSifre);
-            panelKullanici.Controls.Add(lblKullaniciSifre);
-            panelKullanici.Controls.Add(txtKullaniciAdi);
-            panelKullanici.Controls.Add(lblKullaniciAdi);
             panelKullanici.ForeColor = Color.Gainsboro;
             panelKullanici.Location = new Point(1105, 130);
+            panelKullanici.RoundingInt = 5;
             panelKullanici.Name = "panelKullanici";
-            panelKullanici.Size = new Size(623, 330);
+            panelKullanici.Size = new Size(623, 380);
             panelKullanici.TabIndex = 4;
             panelKullanici.TabStop = false;
             panelKullanici.Text = "Kullanıcı Bilgileri";
@@ -468,15 +461,9 @@ namespace FershaOtomasyon.Forms
             // 
             panelMasa.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelMasa.BackColor = Color.Transparent;
-            panelMasa.Controls.Add(btnMasaKaydet);
-            panelMasa.Controls.Add(cmbMasaDurum);
-            panelMasa.Controls.Add(lblMasaDurum);
-            panelMasa.Controls.Add(txtMasaKapasite);
-            panelMasa.Controls.Add(lblMasaKapasite);
-            panelMasa.Controls.Add(txtMasaKod);
-            panelMasa.Controls.Add(lblMasaKod);
             panelMasa.ForeColor = Color.Gainsboro;
             panelMasa.Location = new Point(1105, 130);
+            panelMasa.RoundingInt = 5;
             panelMasa.Name = "panelMasa";
             panelMasa.Size = new Size(623, 240);
             panelMasa.TabIndex = 5;
@@ -500,13 +487,9 @@ namespace FershaOtomasyon.Forms
             // 
             panelKategori.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelKategori.BackColor = Color.Transparent;
-            panelKategori.Controls.Add(btnKategoriKaydet);
-            panelKategori.Controls.Add(txtKategoriSira);
-            panelKategori.Controls.Add(lblKategoriSira);
-            panelKategori.Controls.Add(txtKategoriAd);
-            panelKategori.Controls.Add(lblKategoriAd);
             panelKategori.ForeColor = Color.Gainsboro;
             panelKategori.Location = new Point(1105, 130);
+            panelKategori.RoundingInt = 5;
             panelKategori.Name = "panelKategori";
             panelKategori.Size = new Size(623, 190);
             panelKategori.TabIndex = 6;
@@ -527,19 +510,9 @@ namespace FershaOtomasyon.Forms
             // 
             panelStok.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelStok.BackColor = Color.Transparent;
-            panelStok.Controls.Add(btnStokKaydet);
-            panelStok.Controls.Add(txtStokFiyat);
-            panelStok.Controls.Add(lblStokFiyat);
-            panelStok.Controls.Add(txtStokMin);
-            panelStok.Controls.Add(lblStokMin);
-            panelStok.Controls.Add(txtStokMiktar);
-            panelStok.Controls.Add(lblStokMiktar);
-            panelStok.Controls.Add(cmbStokBirim);
-            panelStok.Controls.Add(lblStokBirim);
-            panelStok.Controls.Add(txtStokUrun);
-            panelStok.Controls.Add(lblStokUrun);
             panelStok.ForeColor = Color.Gainsboro;
             panelStok.Location = new Point(1105, 130);
+            panelStok.RoundingInt = 5;
             panelStok.Name = "panelStok";
             panelStok.Size = new Size(623, 280);
             panelStok.TabIndex = 7;

@@ -276,6 +276,7 @@ namespace FershaOtomasyon.Forms
             grpRapor.Controls.Add(dgvRapor);
             grpRapor.ForeColor = Color.Gainsboro;
             grpRapor.Location = new Point(12, 230);
+            grpRapor.RoundingInt = 5;
             grpRapor.Name = "grpRapor";
             grpRapor.Size = new Size(1716, 530);
             grpRapor.TabIndex = 3;

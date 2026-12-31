@@ -43,11 +43,17 @@ namespace FershaOtomasyon.Forms
             dgvRezervasyonlar.BackgroundColor = Color.FromArgb(40, 45, 55);
             dgvRezervasyonlar.DefaultCellStyle.BackColor = Color.FromArgb(40, 45, 55);
             dgvRezervasyonlar.DefaultCellStyle.ForeColor = Color.White;
-            dgvRezervasyonlar.DefaultCellStyle.SelectionBackColor = Color.FromArgb(120, 220, 220);
+            dgvRezervasyonlar.DefaultCellStyle.SelectionBackColor = Color.FromArgb(70, 110, 190);
             dgvRezervasyonlar.DefaultCellStyle.SelectionForeColor = Color.White;
             dgvRezervasyonlar.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvRezervasyonlar.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvRezervasyonlar.EnableHeadersVisualStyles = false;
+            dgvRezervasyonlar.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvRezervasyonlar.RowHeadersVisible = false;
+            dgvRezervasyonlar.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvRezervasyonlar.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+
+            dgvRezervasyonlar.CellFormatting += dgvRezervasyonlar_CellFormatting;
 
             MasalariYukle();
             RezervasyonlariYukle();
@@ -68,7 +74,7 @@ namespace FershaOtomasyon.Forms
         private void RezervasyonlariYukle()
         {
             string query = @"SELECT r.RezervasyonID, 
-                    m.MusteriAd + ' ' + m.MusteriSoyad AS Musteri,
+                    m.MusteriAd + ' ' + m.MusteriSoyad AS Musteri, m.MusteriAd, m.MusteriSoyad, r.MasaID,
                     m.MusteriTelefon AS Telefon,
                     ma.MasaKod AS Masa,
                     r.RezervasyonBaslangic AS Baslangic,
@@ -79,15 +85,17 @@ namespace FershaOtomasyon.Forms
                     FROM Rezervasyon r
                     INNER JOIN Musteri m ON r.MusteriID = m.MusteriID
                     INNER JOIN Masa ma ON r.MasaID = ma.MasaID
-                    WHERE CAST(r.RezervasyonBaslangic AS DATE) >= CAST(GETDATE() AS DATE)
-                    ORDER BY r.RezervasyonBaslangic";
+                    " + (chkGecmisGoster.Checked
+                        ? "ORDER BY r.RezervasyonBaslangic DESC"
+                        : "WHERE CAST(r.RezervasyonBaslangic AS DATE) >= CAST(GETDATE() AS DATE) ORDER BY r.RezervasyonBaslangic");
 
             DataTable dt = Database.ExecuteQuery(query);
             dgvRezervasyonlar.DataSource = dt;
 
             if (dgvRezervasyonlar.Columns.Count > 0)
             {
-                dgvRezervasyonlar.Columns["RezervasyonID"].Visible = false;
+                foreach (string gizli in new[] { "RezervasyonID", "MusteriAd", "MusteriSoyad", "MasaID" })
+                    dgvRezervasyonlar.Columns[gizli].Visible = false;
                 dgvRezervasyonlar.Columns["Musteri"].HeaderText = "Müşteri";
                 dgvRezervasyonlar.Columns["Musteri"].Width = 120;
                 dgvRezervasyonlar.Columns["Telefon"].Width = 100;
@@ -103,27 +111,28 @@ namespace FershaOtomasyon.Forms
                 dgvRezervasyonlar.Columns["Durum"].Width = 80;
                 dgvRezervasyonlar.Columns["Notlar"].HeaderText = "Not";
                 dgvRezervasyonlar.Columns["Notlar"].Width = 100;
+            }
+        }
 
-                // Duruma göre satır renklendirme (Dark tema için)
-                foreach (DataGridViewRow row in dgvRezervasyonlar.Rows)
-                {
-                    string durum = row.Cells["Durum"].Value?.ToString();
-                    switch (durum)
-                    {
-                        case "ONAYLI":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(80, 200, 120);
-                            row.DefaultCellStyle.ForeColor = Color.White;
-                            break;
-                        case "BEKLIYOR":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(255, 200, 80);
-                            row.DefaultCellStyle.ForeColor = Color.Black;
-                            break;
-                        case "IPTAL":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(255, 120, 120);
-                            row.DefaultCellStyle.ForeColor = Color.White;
-                            break;
-                    }
-                }
+        // Duruma göre satır renklendirme (Dark tema için)
+        private void dgvRezervasyonlar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            switch (dgvRezervasyonlar.Rows[e.RowIndex].Cells["Durum"].Value?.ToString())
+            {
+                case "ONAYLI":
+                    e.CellStyle.BackColor = Color.FromArgb(80, 200, 120);
+                    e.CellStyle.ForeColor = Color.Black;
+                    break;
+                case "BEKLIYOR":
+                    e.CellStyle.BackColor = Color.FromArgb(255, 200, 80);
+                    e.CellStyle.ForeColor = Color.Black;
+                    break;
+                case "IPTAL":
+                    e.CellStyle.BackColor = Color.FromArgb(255, 120, 120);
+                    e.CellStyle.ForeColor = Color.Black;
+                    break;
             }
         }
 
@@ -149,28 +158,11 @@ namespace FershaOtomasyon.Forms
 
                 _seciliRezervasyonID = Convert.ToInt32(row.Cells["RezervasyonID"].Value);
 
-                // Müşteri bilgilerini ayrıştır
-                string musteriTam = row.Cells["Musteri"].Value.ToString();
-                string[] musteriParcalar = musteriTam.Split(' ');
-                if (musteriParcalar.Length >= 2)
-                {
-                    txtMusteriAd.Text = musteriParcalar[0];
-                    txtMusteriSoyad.Text = musteriParcalar[1];
-                }
-
+                txtMusteriAd.Text = row.Cells["MusteriAd"].Value.ToString();
+                txtMusteriSoyad.Text = row.Cells["MusteriSoyad"].Value.ToString();
                 txtMusteriTelefon.Text = row.Cells["Telefon"].Value?.ToString();
 
-                // Masa seç
-                string masaKod = row.Cells["Masa"].Value.ToString();
-                for (int i = 0; i < cmbMasa.Items.Count; i++)
-                {
-                    DataRowView drv = (DataRowView)cmbMasa.Items[i];
-                    if (drv["MasaBilgi"].ToString().StartsWith(masaKod))
-                    {
-                        cmbMasa.SelectedIndex = i;
-                        break;
-                    }
-                }
+                cmbMasa.SelectedValue = Convert.ToInt32(row.Cells["MasaID"].Value);
 
                 dtpBaslangic.Value = Convert.ToDateTime(row.Cells["Baslangic"].Value);
                 dtpBitis.Value = Convert.ToDateTime(row.Cells["Bitis"].Value);
@@ -229,13 +221,36 @@ namespace FershaOtomasyon.Forms
             }
             else
             {
-                // Güncelle - Basit güncelleme (sadece not ve kişi sayısı)
+                // Müşteri bilgisi değişmez; masa, saat, kişi sayısı ve not güncellenir
+                object cakisma = Database.ExecuteScalar(
+                    @"SELECT COUNT(*) FROM Rezervasyon
+                      WHERE MasaID = @MasaID AND RezervasyonID <> @ID AND RezervasyonDurum IN ('BEKLIYOR', 'ONAYLI')
+                      AND RezervasyonBaslangic < @Bitis AND RezervasyonBitis > @Baslangic",
+                    new SqlParameter[] {
+                        new SqlParameter("@MasaID", masaID),
+                        new SqlParameter("@ID", _seciliRezervasyonID),
+                        new SqlParameter("@Baslangic", dtpBaslangic.Value),
+                        new SqlParameter("@Bitis", dtpBitis.Value)
+                    });
+                if (!Database.SonIslemBasarili) return;
+                if (Convert.ToInt32(cakisma) > 0)
+                {
+                    MessageBox.Show("Bu masa seçilen saatlerde başka bir rezervasyona ayrılmış.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
                 string query = @"UPDATE Rezervasyon SET 
+                                MasaID = @MasaID,
+                                RezervasyonBaslangic = @Baslangic,
+                                RezervasyonBitis = @Bitis,
                                 RezervasyonKisiSayisi = @KisiSayisi,
                                 RezervasyonNot = @Not
                                 WHERE RezervasyonID = @ID";
 
                 int sonuc = Database.ExecuteNonQuery(query, new SqlParameter[] {
+                    new SqlParameter("@MasaID", masaID),
+                    new SqlParameter("@Baslangic", dtpBaslangic.Value),
+                    new SqlParameter("@Bitis", dtpBitis.Value),
                     new SqlParameter("@KisiSayisi", (int)nudKisiSayisi.Value),
                     new SqlParameter("@Not", (object)not ?? DBNull.Value),
                     new SqlParameter("@ID", _seciliRezervasyonID)
@@ -271,6 +286,8 @@ namespace FershaOtomasyon.Forms
                     new SqlParameter("@RezervasyonID", _seciliRezervasyonID)
                 });
 
+                if (!Database.SonIslemBasarili) return;
+
                 MessageBox.Show("Rezervasyon onaylandı!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 RezervasyonlariYukle();
                 FormuTemizle();
@@ -297,6 +314,8 @@ namespace FershaOtomasyon.Forms
                 Database.ExecuteProcedure("sp_RezervasyonIptal", new SqlParameter[] {
                     new SqlParameter("@RezervasyonID", _seciliRezervasyonID)
                 });
+
+                if (!Database.SonIslemBasarili) return;
 
                 // Log kaydet
                 Database.ExecuteProcedure("sp_LogKaydet", new SqlParameter[] {
@@ -328,51 +347,7 @@ namespace FershaOtomasyon.Forms
 
         private void chkGecmisGoster_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkGecmisGoster.Checked)
-            {
-                // Tüm rezervasyonları göster
-                string query = @"SELECT r.RezervasyonID, 
-                        m.MusteriAd + ' ' + m.MusteriSoyad AS Musteri,
-                        m.MusteriTelefon AS Telefon,
-                        ma.MasaKod AS Masa,
-                        r.RezervasyonBaslangic AS Baslangic,
-                        r.RezervasyonBitis AS Bitis,
-                        r.RezervasyonKisiSayisi AS KisiSayisi,
-                        r.RezervasyonDurum AS Durum,
-                        r.RezervasyonNot AS Notlar
-                        FROM Rezervasyon r
-                        INNER JOIN Musteri m ON r.MusteriID = m.MusteriID
-                        INNER JOIN Masa ma ON r.MasaID = ma.MasaID
-                        ORDER BY r.RezervasyonBaslangic DESC";
-
-                DataTable dt = Database.ExecuteQuery(query);
-                dgvRezervasyonlar.DataSource = dt;
-
-                // Duruma göre satır renklendirme
-                foreach (DataGridViewRow row in dgvRezervasyonlar.Rows)
-                {
-                    string durum = row.Cells["Durum"].Value?.ToString();
-                    switch (durum)
-                    {
-                        case "ONAYLI":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(80, 200, 120);
-                            row.DefaultCellStyle.ForeColor = Color.White;
-                            break;
-                        case "BEKLIYOR":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(255, 200, 80);
-                            row.DefaultCellStyle.ForeColor = Color.Black;
-                            break;
-                        case "IPTAL":
-                            row.DefaultCellStyle.BackColor = Color.FromArgb(255, 120, 120);
-                            row.DefaultCellStyle.ForeColor = Color.White;
-                            break;
-                    }
-                }
-            }
-            else
-            {
-                RezervasyonlariYukle();
-            }
+            RezervasyonlariYukle();
         }
     }
 }

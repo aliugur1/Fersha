@@ -239,11 +239,15 @@
                 background: #f39c12;
                 box-shadow: 0 8px 30px rgba(243, 156, 18, 0.5);
             }
+            @media (max-width: 575px) {
+                .navbar .container { flex-direction: column; }
+                .navbar .navbar-nav { margin: 0 auto; }
+            }
     </style>
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <nav class="navbar navbar-expand navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="#">
                 <i class="fas fa-utensils me-2"></i>Fersha Restoran
@@ -352,7 +356,7 @@
                             <h5 class="mb-3 mt-4"><i class="fas fa-chair me-2"></i>Masa Seçin</h5>
                             <div class="row" id="masaListesi">
                                 <div class="col-12 text-center text-muted">
-                                    <p>Tarih seçtikten sonra müsait masalar gösterilecektir.</p>
+                                    <p>Tarih ve saat seçtikten sonra müsait masalar gösterilecektir.</p>
                                 </div>
                             </div>
                             <input type="hidden" id="secilenMasa" value="">
@@ -401,7 +405,7 @@
                 <i class="fas fa-phone me-2"></i>0332 XXX XX XX |
                 <i class="fas fa-envelope me-2"></i>info@fersharestoran.com
             </p>
-            <p class="mb-0 mt-2">© 2025 Fersha Restoran - Tüm Hakları Saklıdır</p>
+            <p class="mb-0 mt-2">Fersha Restoran, örnek bir restorandır.</p>
         </div>
     </footer>
 
@@ -425,21 +429,34 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // API URL
-        const API_URL = 'https://localhost:7083';
+        // Sayfalar API ile aynı adresten açılır
+        const API_URL = '';
         // Sayfa yüklendiğinde
         document.addEventListener('DOMContentLoaded', function () {
             // Minimum tarih bugün
-            const today = new Date().toISOString().split('T')[0];
+            const simdi = new Date();
+            const today = [simdi.getFullYear(), simdi.getMonth() + 1, simdi.getDate()].map(n => String(n).padStart(2, '0')).join('-');
             document.getElementById('tarih').setAttribute('min', today);
-            // Tarih değiştiğinde masaları yükle
-            document.getElementById('tarih').addEventListener('change', masalariYukle);
+            // Tarih, saat veya kişi sayısı değiştiğinde masaları yükle
+            for (const id of ['tarih', 'saat', 'kisiSayisi'])
+                document.getElementById(id).addEventListener('change', masalariYukle);
+            // Üst menüdeki bağlantılar ilgili sekmeyi açar
+            document.querySelectorAll('.navbar-nav a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+                e.preventDefault();
+                bootstrap.Tab.getOrCreateInstance(document.querySelector(`[data-bs-target="${a.getAttribute('href')}"]`)).show();
+            }));
         });
         // Müsait masaları yükle
         async function masalariYukle() {
             const tarih = document.getElementById('tarih').value;
-            if (!tarih) return;
+            const saat = document.getElementById('saat').value;
+            const kisi = document.getElementById('kisiSayisi').value;
+            // Liste yenilenince eski seçim geçersiz olur
+            document.getElementById('secilenMasa').value = '';
+            if (!tarih || !saat) return;
             try {
-                const response = await fetch(`${API_URL}/api/masalar/musait/${tarih}`);
+                const response = await fetch(`${API_URL}/api/masalar/musait/${tarih}?saat=${encodeURIComponent(saat)}&kisi=${kisi}`);
+                if (!response.ok) throw new Error('Sunucu hatası');
                 const masalar = await response.json();
                 const container = document.getElementById('masaListesi');
                 if (masalar.length === 0) {
@@ -447,7 +464,7 @@
                             <div class="col-12 text-center">
                                 <div class="alert alert-warning">
                                     <i class="fas fa-exclamation-triangle me-2"></i>
-                                    Bu tarihte müsait masa bulunmamaktadır.
+                                    Bu saatte uygun masa bulunmamaktadır.
                                 </div>
                             </div>
                         `;
@@ -464,6 +481,9 @@
                     `).join('');
             } catch (error) {
                 console.error('Hata:', error);
+                document.getElementById('masaListesi').innerHTML = `
+                        <div class="col-12"><div class="alert alert-danger text-center">Masalar yüklenemedi, lütfen tekrar deneyin.</div></div>
+                    `;
             }
         }
         // Masa seç
@@ -477,6 +497,10 @@
             document.getElementById('secilenMasa').value = masaId;
         }
         // Rezervasyon formu gönder
+        document.getElementById('sorgulaTelefon').addEventListener('keydown', e => {
+            if (e.key === 'Enter') rezervasyonSorgula();
+        });
+
         document.getElementById('rezervasyonForm').addEventListener('submit', async function (e) {
             e.preventDefault();
             const masaId = document.getElementById('secilenMasa').value;
@@ -513,7 +537,7 @@
                     document.getElementById('rezervasyonForm').reset();
                     document.getElementById('masaListesi').innerHTML = `
                             <div class="col-12 text-center text-muted">
-                                <p>Tarih seçtikten sonra müsait masalar gösterilecektir.</p>
+                                <p>Tarih ve saat seçtikten sonra müsait masalar gösterilecektir.</p>
                             </div>
                         `;
                     document.getElementById('secilenMasa').value = '';
@@ -524,6 +548,7 @@
                 alert('Bir hata oluştu: ' + error.message);
             }
         });
+        const durumAdlari = { BEKLIYOR: 'Bekliyor', ONAYLI: 'Onaylı', IPTAL: 'İptal' };
         // Rezervasyon sorgula
         async function rezervasyonSorgula() {
             const telefon = document.getElementById('sorgulaTelefon').value;
@@ -532,7 +557,8 @@
                 return;
             }
             try {
-                const response = await fetch(`${API_URL}/api/rezervasyon/sorgula/${telefon}`);
+                const response = await fetch(`${API_URL}/api/rezervasyon/sorgula/${encodeURIComponent(telefon)}`);
+                if (!response.ok) throw new Error('Sunucu hatası');
                 const rezervasyonlar = await response.json();
                 const container = document.getElementById('sorguSonuclari');
                 if (rezervasyonlar.length === 0) {
@@ -560,7 +586,7 @@
                                         </p>
                                     </div>
                                     <div class="col-md-4 text-end">
-                                        <span class="badge badge-durum badge-${rez.durum.toLowerCase()}">${rez.durum}</span>
+                                        <span class="badge badge-durum badge-${rez.durum.toLowerCase()}">${durumAdlari[rez.durum] || rez.durum}</span>
                                         ${rez.durum !== 'IPTAL' ? `
                                             <button class="btn btn-sm btn-outline-danger ms-2" onclick="rezervasyonIptal(${rez.id})">
                                                 <i class="fas fa-times"></i>
@@ -580,8 +606,9 @@
             if (!confirm('Bu rezervasyonu iptal etmek istediğinize emin misiniz?')) {
                 return;
             }
+            const telefon = document.getElementById('sorgulaTelefon').value;
             try {
-                const response = await fetch(`${API_URL}/api/rezervasyon/${id}`, {
+                const response = await fetch(`${API_URL}/api/rezervasyon/${id}?telefon=${encodeURIComponent(telefon)}`, {
                     method: 'DELETE'
                 });
                 const result = await response.json();

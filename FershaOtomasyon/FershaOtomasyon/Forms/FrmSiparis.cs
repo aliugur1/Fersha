@@ -12,6 +12,8 @@ namespace FershaOtomasyon.Forms
     {
         private int _masaID;
         private int _siparisID;
+        private readonly int _rezervasyonID;
+        private bool _yukleniyor;
 
         public FrmSiparis()
         {
@@ -23,13 +25,15 @@ namespace FershaOtomasyon.Forms
             this.DoubleBuffered = true;
         }
 
-        public FrmSiparis(int masaID)
+        public FrmSiparis(int masaID, int rezervasyonID = 0)
         {
             InitializeComponent();
             _masaID = masaID;
+            _rezervasyonID = rezervasyonID;
 
             // Modern görünüm
             this.FormBorderStyle = FormBorderStyle.None;
+            this.StartPosition = FormStartPosition.CenterScreen;
             this.DoubleBuffered = true;
         }
 
@@ -60,6 +64,10 @@ namespace FershaOtomasyon.Forms
             dgvMenu.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvMenu.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvMenu.EnableHeadersVisualStyles = false;
+            dgvMenu.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvMenu.RowHeadersVisible = false;
+            dgvMenu.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvMenu.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             // DataGridView stil ayarları - Sipariş
             dgvSiparis.BackgroundColor = Color.FromArgb(40, 45, 55);
@@ -70,6 +78,10 @@ namespace FershaOtomasyon.Forms
             dgvSiparis.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 35);
             dgvSiparis.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvSiparis.EnableHeadersVisualStyles = false;
+            dgvSiparis.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(20, 25, 35);
+            dgvSiparis.RowHeadersVisible = false;
+            dgvSiparis.DefaultCellStyle.Font = new Font("Segoe UI", 11F);
+            dgvSiparis.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
 
             MasalariYukle();
             KategorileriYukle();
@@ -77,13 +89,14 @@ namespace FershaOtomasyon.Forms
 
             if (_masaID > 0)
             {
-                cmbMasa.SelectedValue = _masaID;
                 MevcutSiparisiGetir();
             }
         }
 
         private void MasalariYukle()
         {
+            // Liste dolarken seçim olayı tetiklenir; açılmak istenen masa bu sırada kaybolmasın
+            _yukleniyor = true;
             string query = "SELECT MasaID, MasaKod + ' (' + MasaDurum + ')' AS MasaBilgi FROM Masa ORDER BY MasaKod";
             DataTable dt = Database.ExecuteQuery(query);
 
@@ -91,6 +104,8 @@ namespace FershaOtomasyon.Forms
             cmbMasa.DisplayMember = "MasaBilgi";
             cmbMasa.ValueMember = "MasaID";
             cmbMasa.SelectedIndex = -1;
+            if (_masaID > 0) cmbMasa.SelectedValue = _masaID;
+            _yukleniyor = false;
         }
 
         private void CalisanlariYukle()
@@ -105,15 +120,15 @@ namespace FershaOtomasyon.Forms
             cmbCalisan.DisplayMember = "CalisanTamAd";
             cmbCalisan.ValueMember = "CalisanID";
 
-            // Varsayılan olarak oturum açan kullanıcıyı seç
-            if (Oturum.KullaniciID > 0)
-            {
-                cmbCalisan.SelectedValue = Oturum.KullaniciID;
-            }
-            else
-            {
-                cmbCalisan.SelectedIndex = -1;
-            }
+            OturumCalisaniniSec();
+        }
+
+        // Kullanıcı bir çalışana bağlıysa onu seçer, değilse seçimi boş bırakır
+        private void OturumCalisaniniSec()
+        {
+            cmbCalisan.SelectedIndex = -1;
+            if (Oturum.CalisanID > 0)
+                cmbCalisan.SelectedValue = Oturum.CalisanID;
         }
 
         private void KategorileriYukle()
@@ -193,13 +208,9 @@ namespace FershaOtomasyon.Forms
             {
                 _siparisID = 0;
                 dgvSiparis.DataSource = null;
-                lblToplam.Text = "Toplam: 0,00 ₺";
+                lblToplam.Text = "Toplam: ₺0,00";
 
-                // Yeni sipariş için oturum açan kullanıcıyı seç
-                if (Oturum.KullaniciID > 0)
-                {
-                    cmbCalisan.SelectedValue = Oturum.KullaniciID;
-                }
+                OturumCalisaniniSec();
             }
         }
 
@@ -231,7 +242,7 @@ namespace FershaOtomasyon.Forms
                 dgvSiparis.Columns["BirimFiyat"].DefaultCellStyle.Format = "C2";
                 dgvSiparis.Columns["ToplamFiyat"].HeaderText = "Toplam";
                 dgvSiparis.Columns["ToplamFiyat"].DefaultCellStyle.Format = "C2";
-                dgvSiparis.Columns["Durum"].Width = 80;
+                dgvSiparis.Columns["Durum"].FillWeight = 130;
             }
 
             ToplamHesapla();
@@ -241,7 +252,7 @@ namespace FershaOtomasyon.Forms
         {
             if (_siparisID == 0)
             {
-                lblToplam.Text = "Toplam: 0,00 ₺";
+                lblToplam.Text = "Toplam: ₺0,00";
                 return;
             }
 
@@ -272,6 +283,8 @@ namespace FershaOtomasyon.Forms
 
         private void cmbMasa_SelectedIndexChanged(object sender, EventArgs e)
         {
+            if (_yukleniyor) return;
+
             if (cmbMasa.SelectedValue != null && cmbMasa.SelectedIndex >= 0)
             {
                 try
@@ -310,11 +323,13 @@ namespace FershaOtomasyon.Forms
             int adet = (int)nudAdet.Value;
             int calisanID = Convert.ToInt32(cmbCalisan.SelectedValue);
 
-            if (_siparisID == 0)
+            bool yeniSiparis = _siparisID == 0;
+            if (yeniSiparis)
             {
                 DataTable dt = Database.ExecuteProcedure("sp_YeniSiparis", new SqlParameter[] {
                     new SqlParameter("@MasaID", _masaID),
-                    new SqlParameter("@CalisanID", calisanID)
+                    new SqlParameter("@CalisanID", calisanID),
+                    new SqlParameter("@RezervasyonID", _rezervasyonID > 0 ? _rezervasyonID : DBNull.Value)
                 });
 
                 if (dt.Rows.Count > 0)
@@ -331,6 +346,9 @@ namespace FershaOtomasyon.Forms
                     new SqlParameter("@Adet", adet)
                 });
 
+                if (!Database.SonIslemBasarili) return;
+
+                if (yeniSiparis) MasalariYukle();
                 SiparisDetayYukle();
                 nudAdet.Value = 1;
                 MessageBox.Show("Ürün eklendi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -360,7 +378,11 @@ namespace FershaOtomasyon.Forms
                     new SqlParameter("@SiparisDetayID", detayID)
                 });
 
-                SiparisDetayYukle();
+                if (!Database.SonIslemBasarili) return;
+
+                // Son ürün silindiyse sipariş kapanır ve masa boşalır
+                MasalariYukle();
+                MevcutSiparisiGetir();
                 MessageBox.Show("Ürün silindi!", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
@@ -375,6 +397,7 @@ namespace FershaOtomasyon.Forms
 
             FrmKasa frm = new FrmKasa(_siparisID);
             frm.ShowDialog();
+            MasalariYukle();
             MevcutSiparisiGetir();
         }
 

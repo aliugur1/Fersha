@@ -100,6 +100,7 @@ namespace FershaOtomasyon.Forms
             grpListe.Controls.Add(chkGecmisGoster);
             grpListe.ForeColor = Color.Gainsboro;
             grpListe.Location = new Point(12, 70);
+            grpListe.RoundingInt = 5;
             grpListe.Name = "grpListe";
             grpListe.Size = new Size(1080, 850);
             grpListe.TabIndex = 1;
@@ -160,6 +161,7 @@ namespace FershaOtomasyon.Forms
             grpDetay.Controls.Add(lblMusteriAd);
             grpDetay.ForeColor = Color.Gainsboro;
             grpDetay.Location = new Point(1105, 70);
+            grpDetay.RoundingInt = 5;
             grpDetay.Name = "grpDetay";
             grpDetay.Size = new Size(623, 850);
             grpDetay.TabIndex = 2;
@@ -330,6 +332,7 @@ namespace FershaOtomasyon.Forms
             cmbMasa.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbMasa.FlatStyle = FlatStyle.Flat;
             cmbMasa.Font = new Font("Segoe UI", 11F);
+            cmbMasa.ForeColor = Color.FromArgb(40, 45, 55);
             cmbMasa.FormattingEnabled = true;
             cmbMasa.ItemHeight = 24;
             cmbMasa.Location = new Point(20, 345);
