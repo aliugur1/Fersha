@@ -10,7 +10,7 @@ Click the image to watch the full video: [fersha-tanitim.mp4](docs/fersha-taniti
 
 ## About the project
 
-Fersha is my first project. I built it with two friends; there were three of us.
+Fersha is my first project. Three of us built it together: Mustafa Rüştü Ferliarslan, İsmail Furkan Çağrı Şahin and me. We all had a hand in every part.
 
 The goal was to follow a restaurant's tables, orders, reservations, till and reports from a single program instead of separately.
 

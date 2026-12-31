@@ -10,7 +10,7 @@ Tam videoyu izlemek için görsele tıkla: [fersha-tanitim.mp4](docs/fersha-tani
 
 ## Proje hakkında
 
-Fersha benim ilk projem. İki arkadaşımla birlikte, üç kişi geliştirdik.
+Fersha benim ilk projem. Mustafa Rüştü Ferliarslan ve İsmail Furkan Çağrı Şahin ile üç kişi, birlikte geliştirdik; hepimiz her yere el attık.
 
 Amaç, bir restoranda masa, sipariş, rezervasyon, kasa ve rapor işlerini ayrı ayrı değil tek programdan takip edebilmekti.
 
