@@ -10,7 +10,7 @@ Click the image to watch the full video: [fersha-tanitim.mp4](docs/fersha-taniti
 
 ## About the project
 
-Fersha is my first project. I built the database and the desktop application.
+Fersha is my first project. I built the database, the desktop application and the web page.
 
 The goal was to follow a restaurant's tables, orders, reservations, till and reports from a single program instead of separately.
 
