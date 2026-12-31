@@ -10,7 +10,7 @@ Tam videoyu izlemek için görsele tıkla: [fersha-tanitim.mp4](docs/fersha-tani
 
 ## Proje hakkında
 
-Fersha benim ilk projem. Veritabanını, masaüstü uygulamasını ve web sayfasını ben geliştirdim.
+Fersha benim ilk projem. İki arkadaşımla birlikte, üç kişi geliştirdik.
 
 Amaç, bir restoranda masa, sipariş, rezervasyon, kasa ve rapor işlerini ayrı ayrı değil tek programdan takip edebilmekti.
 
